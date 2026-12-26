@@ -1,0 +1,1931 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.08in,top=1in,bottom=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs,graphicx,microtype,enumitem}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Triangular vortex lattices minimize the energy of dipolar and multicomponent condensates},pdfauthor={Xulei Sun}}
+\setlist[enumerate]{leftmargin=*,label=(\roman*),itemsep=2pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.35em}
+\setlength{\textfloatsep}{15pt plus 2pt minus 3pt}
+\renewcommand{\topfraction}{.88}
+\renewcommand{\bottomfraction}{.83}
+\renewcommand{\textfraction}{.1}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{certificate}{Lemma}
+\renewcommand{\thecertificate}{\Alph{certificate}}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\nodes}{\mathcal N}
+\newcommand{\shells}{\mathcal E}
+\newcommand{\core}{\mathcal F_0}
+\newcommand{\fin}{\mathcal F}
+\newcommand{\tail}{\mathcal T}
+\newcommand{\wt}{\mathcal W}
+\newcommand{\amp}{\mathcal A}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\bc}{b_{\mathrm c}}
+\newcommand{\batt}{b_{\mathrm{att}}}
+\newcommand{\tht}{\Theta_\triangle}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\ft}[1]{\widehat{#1}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\erfcx}{erfcx}
+\DeclareMathOperator{\erfc}{erfc}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\sref}[1]{Section~\ref{#1}}
+\newcommand{\tref}[1]{Theorem~\ref{#1}}
+\newcommand{\lref}[1]{Lemma~\ref{#1}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\title{\vspace{-2em}\LARGE Triangular vortex lattices minimize the energy of\\
+dipolar and multicomponent condensates}
+\author{Xulei Sun\\[2pt]\small Yale University\qquad \small\texttt{xulei.sun@yale.edu}}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+In a rapidly rotating condensate with perpendicular dipoles, the triangular
+vortex lattice is the unique ground state up to symmetries for every
+layer thickness $a\ge0$ and every dipolar strength $b\le b_1(a)$.
+We give an explicit formula for $b_1$. It lies within $1.65\%$ of
+the coupling at which the square lattice overtakes the triangular lattice.
+The comparison includes all magnetic-periodic pure states in the lowest
+Landau level. We determine the exact threshold for collapse and prove
+a quantitative energy bound that controls local density correlations.
+For $K=k^2+kl+l^2>1$ equally populated components we prove optimality
+of interlaced triangular lattices throughout an explicit dipolar interval
+for every coupling ratio $0\le\alpha\le1$. Attraction favors coincident
+triangular lattices in a second explicit range. The proof combines a
+relative angular momentum constraint with computer-assisted Fourier
+inequalities for two families of rational functions.
+\end{abstract}
+
+\section{The triangular phase}\label{intro}
+Rapid rotation makes vortices dense enough for their cores to overlap.
+In the lowest Landau level the mean vortex density is fixed by rotation.
+The interaction then selects the arrangement of the vortices. A repulsive
+contact interaction penalizes the mean square density. Perpendicular
+dipoles change this comparison by giving less weight to short wavelengths.
+A change in lattice shape moves the peaks of the density spectrum, so the
+preferred shape can change even when the interaction is isotropic.
+
+Cooper, Rezayi and Simon \cite{CRS} minimized the mean-field energy
+numerically on rectangular tori with up to 24 vortices. As they increased
+the dipolar contribution, they found triangular, square, stripe and bubble
+phases. A comparison of two lattice sums can locate a crossing. To prove a
+ground state one must also compare with cells containing arbitrarily many
+vortices. For contact interactions this comparison is available from the
+work of Cheng and Yu \cite{Cheng,Yu}. We give explicit bounds for the
+dipolar problem with a fixed Gaussian axial profile, including its
+two-dimensional limit.
+
+\subsection{Model and main result}
+Use one flux quantum per unit area. Identify the plane with $\C$ and write
+$x\wedge y=\operatorname{Im}(\bar x y)$. An admissible state has the form
+\[
+ u(z)=f(z)e^{-\pi|z|^2/2},\qquad
+ T_\lambda u(z):=e^{i\pi\lambda\wedge z}u(z-\lambda)=\chi(\lambda)u(z)
+ \quad(\lambda\in\Lambda).
+\]
+Here $f$ is entire, $\Lambda$ is any lattice of area $N\in\N=\{1,2,\ldots\}$,
+and the phases satisfy
+$\chi(\lambda)\chi(\mu)=e^{i\pi\lambda\wedge\mu}\chi(\lambda+\mu)$.
+Write $\av{\cdot}$ for the cell average and require
+$\av{\rho}=1$ for $\rho=|u|^2$. With $\Lambda^*$ the reciprocal lattice
+and $\ft\rho(\xi)=\av{\rho(x)e^{-2\pi i x\cdot\xi}}$, the energy is
+\begin{equation}\label{energy}
+ E_{a,b}(u)=\sum_{\xi\in\Lambda^*}(1-bF_a(r))|\ft\rho(\xi)|^2,
+ \qquad F_a(r)=r\erfcx(ar),\quad r=|\xi|.
+\end{equation}
+Here $\erfcx(x)=e^{x^2}\erfc(x)$, $a\ge0$ is the dimensionless thickness
+and $b$ is real. In particular $F_0(r)=r$.
+
+Let $\beta=\sqrt3/2$, $A=\beta^{-1/2}(\Z+e^{i\pi/3}\Z)$, and put
+\[
+ G_\sigma(r)=e^{-\pi\sigma r^2},\qquad w_{a,b}=(1-bF_a)G_1,\qquad
+ \tht(w)=\sum_{\gamma\in A^*}w(|\gamma|).
+\]
+A triangular state has simple zeros forming a rotated translate of $A$. Its energy is $\tht(w_{a,b})$. We use
+$\Delta w=\sum_{\gamma\in\Z^2}w(|\gamma|)-\tht(w)$.
+
+A polynomial and a positive measure specify the guaranteed range. All terminating decimals in formulas denote rationals.
+Set $v=\beta/(2\pi)$ and
+\begin{align}
+ p(s)&=0.1825+0.068s+0.024s^2+0.012s^3,\notag\\
+ C(s)&=1-s+vs-s(1-s)p(s).\label{poly}
+\end{align}
+For $K\ge1$ write $R_K=\sqrt{K/\beta}$, $x_K=aR_K$ and define
+\begin{equation}\label{moments}
+ s=\frac{z}{1+z},\qquad
+ \dd\lambda_K(z)=\frac{R_K e^{-x_K^2 z}}{\pi\sqrt z(1+z)}\dd z,\qquad
+ M_j^{(K)}=\int_0^\infty s^j\dd\lambda_K(z).
+\end{equation}
+We suppress the superscript at $K=1$.
+
+\begin{theorem}[Dipolar ground states and collapse]\label{main}
+For each $a\ge0$ set
+\begin{align}
+ b_1(a)&=\left[\int_0^\infty C(s)\dd\lambda_1\right]^{-1}
+ =\left[M_0-(1-v)M_1-\sum_{j=0}^3 p_j(M_{j+1}-M_{j+2})\right]^{-1},
+ \label{b1}\\
+ b_2(a)&=\frac{\Delta G_1}{\Delta(F_aG_1)},\qquad
+ \bc(a)=\left[2\int_{\R^2} F_a(|\xi|)e^{-2\pi|\xi|^2}\dd\xi\right]^{-1},
+ \label{b2}
+\end{align}
+where $p_j$ is the coefficient of $s^j$ in $p$. These numbers are positive.
+\begin{enumerate}
+\item For $b\le b_1(a)$ every admissible state satisfies
+$E_{a,b}(u)\ge\tht(w_{a,b})$. Equality holds precisely for the triangular
+state up to magnetic translation, rotation and constant phase. For a fixed
+cell and any prescribed phases this value is attained exactly when
+$\Lambda\subset RA$ for some rotation $R$.
+\item At $b=b_2(a)$ the one-flux square and triangular states have equal
+energy. For $b>b_2(a)$ the square has lower energy. Uniformly in $a$,
+\[
+                 0<1-b_1(a)/b_2(a)<0.0165 .
+\]
+\item The energy over all admissible states is bounded below if and only if
+$b\le\bc(a)$. At equality its infimum is zero and is not attained.
+In particular $\bc(0)=2\sqrt2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.98\linewidth]{figures/phase.pdf}
+\caption{Bounds on the triangular phase. Left, shading extends up to
+$b_1$ (solid). Above $b_2$ (dashed) the square beats the triangle.
+Above $\bc$ (dotted) the infimum is $-\infty$. The vertical line marks
+the thickness scale in \cite{Klaus}. Right, subtracting the $a_s=0$
+line (dash-dot) resolves the two crossings. The axes are dimensionless.}
+\label{phase}
+\end{figure}
+\begin{table}[tb]
+\centering\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$a$&$b_1$&$b_2$&$1-b_1/b_2$\\\midrule
+0&1.721467886&1.748890786&1.568\%\\
+0.2&1.857749452&1.887432097&1.573\%\\
+0.4&2.039028467&2.069503018&1.473\%\\
+0.8&2.487826003&2.517817658&1.191\%\\
+1.3&3.150695746&3.178457995&0.873\%\\
+2&4.188472565&4.212465132&0.570\%\\
+4&7.457973349&7.473777531&0.211\%\\
+10&17.879710325&17.886834193&0.040\%\\\bottomrule
+\end{tabular}
+\caption{Guaranteed triangular range and square crossing, rounded to
+the displayed precision. Equations \eqref{b1} and \eqref{b2} define the endpoints.}
+\label{tab:single}
+\end{table}
+
+Figure~\ref{phase} and Table~\ref{tab:single} compare the two bounds.
+In physical units the result covers all nonnegative scattering lengths
+when $\ell_z/\ell_B\le0.5995$, where $\ell_z$ is the axial oscillator
+length and $\ell_B$ is the magnetic length (\tref{physical}).
+Theorem~\ref{stability} gives a cell-independent stability estimate.
+It implies that local density correlations of near minimizers converge
+along subsequences to mixtures over orientations of one triangular lattice.
+
+\newpage
+For $K=k^2+kl+l^2>1$ equally populated components, $k,l\in\Z$,
+interlaced triangular lattices (Figure~\ref{interlace}) together form a triangular lattice of
+$K$ times the density. This arrangement minimizes the energy for
+$0\le\alpha\le1$ throughout
+\[
+ -20/M_0^{(K)}\le b\le 1/(M_0^{(K)}+M_1^{(K)}/4).
+\]
+For $-1/(K-1)<\alpha<0$ the lattices coincide in the range of
+\tref{att}. Theorems~\ref{rep} and \ref{att} include the sharp contact
+endpoints and the equality cases.
+
+\subsection{Prior results and method}
+Cheng \cite[Theorems 4.1, 5.1 and 6.2]{Cheng} proves the contact bound
+under a Gaussian Fourier certificate and derives rigidity from the integer
+shells of the density spectrum. Yu \cite[Theorems 1--2 and Proposition 9.1]{Yu}
+constructs a quantitative contact certificate and proves distance estimates
+on all compatible tori. The Gaussian minorants in \cite[Theorem 1.2]{Atomic}
+give the signs and contacts for the lower bound. The proof of
+\cite[Proposition 6.4]{Atomic} provides quadratic margins. They arise in the proof of triangular universal
+optimality for classical point sets with completely monotone potentials of
+squared distance \cite{Universal,Atomic}.
+
+A small dipolar perturbation already follows from Yu's construction.
+In the variable $t=\beta r^2$, multiply $F_aG_1$ by $e^{\pi ht}$,
+$h=17/50$. Its values and first derivatives at the positive interpolation
+nodes are summable. The invertible block system after (30) in
+\cite[Section 9]{Yu} cancels these data by a normalized Fourier difference.
+The resulting function has bounded second derivative on $t\ge1/2$ by
+the column bounds there, and is bounded down to zero. Taylor's theorem
+bounds it by a constant times squared distance to the nodes. The positive
+contact margin absorbs a sufficiently small multiple. This argument gives
+no specified dipolar range.
+
+We are not aware of an earlier explicit bound close to the square
+crossing for all thicknesses, or of the exact collapse threshold for
+this class of states. Two ingredients give the range in \tref{main}.
+First, a positive integral represents the thickness dependence by
+rational kernels. Clearing a common denominator reduces a continuum
+of Fourier inequalities to finitely many sign tests. Second, the
+Haldane pseudopotential component $B_j$ measures, up to normalization,
+the density of pairs with relative angular momentum $j$. We use
+$B_{10}\ge0$ and its exact vanishing on a triangular state to strengthen
+the two-point Fourier bound. For collapse we use all the components
+and periodize a localized coherent state to prove sharpness.
+
+For two components Mueller and Ho \cite{MH} obtained a phase diagram by
+optimizing lattice shape and displacement. Luo and Wei
+\cite[Theorem 1.1]{LW} prove the phase diagram for two translates of the
+same one-flux lattice. The staggered square is optimal among all
+magnetic-periodic states for the two-component contact model on
+$[0.495,0.846]$ by \cite[Theorem A]{Sun}. Here the Fourier measures of
+the total density and of the pairwise overlaps require separate lower
+bounds. Their different masses at zero also enter the equality conditions.
+We are not aware of previous all-state results for the interlaced
+triangular arrangements in \tref{rep}.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Notation&Meaning\\\midrule
+$\Lambda,\Lambda^*,N,\chi$&periods, reciprocal lattice, flux, boundary phases\\
+$A,\beta,\tht(w)$&unit-area triangular lattice, $\sqrt3/2$, triangular sum\\
+$a,b,\alpha,K$&thickness, dipolar strength, coupling ratio, component count\\
+$r,t,v$&$|\xi|$, $\beta r^2$, $\beta/(2\pi)$\\
+$G_\sigma,F_a,w_{a,b}$&Gaussian, dipolar multiplier, effective weight\\
+$A_i,A_{ij},q_i$&translation overlaps, cross overlaps, $|A_i|^2$\\
+$B_j,L_j$&relative pair weight and ordinary Laguerre polynomial\\
+$\shells,\nodes,d_X$&triangular shells, interpolation nodes, distance to $X$\\
+$h,H$&Gaussian damping rates $17/50,27/50$ in $t$\\
+$D_s(t),\sigma_K$&$s+(1-s)t$ and $\pi(K/\beta-h)$, respectively\\
+\bottomrule
+\end{tabular}
+\caption{Notation used throughout. Radial functions are evaluated at a vector,
+its length, or the indicated variable $t$.}
+\label{notation}
+\end{table}
+
+\section{Magnetic translations and pair densities}\label{magnetic}
+Let $Jz=iz$ and $U_\xi=T_{J\xi}$. Use the cell-average inner product,
+conjugate-linear in its first argument. For states $u_i,u_j$ with a
+common period lattice the ratio of the phases is a character. Choose
+$\kappa_{ij}$ modulo $\Lambda^*$ so that
+$\chi_j(\lambda)/\chi_i(\lambda)=e^{2\pi i\kappa_{ij}\cdot\lambda}$.
+Put
+\[
+ A_i(\xi)=\ip{u_i}{U_\xi u_i},\qquad
+ A_{ij}(\zeta)=\ip{u_j}{U_\zeta u_i},
+ \quad \xi\in\Lambda^*,\quad \zeta\in\Lambda^*+\kappa_{ij}.
+\]
+The identity $T_xT_y=e^{i\pi x\wedge y}T_{x+y}$ shows that $U_\zeta$
+maps the $i$th phase space unitarily onto the $j$th.
+
+\begin{proposition}[Fourier pairing]\label{pair}
+For $\rho_i=|u_i|^2$ we have
+$\ft{\rho_i}(\xi)=e^{-\pi|\xi|^2/2}A_i(\xi)$.
+Every radial Schwartz function $P$ on the plane satisfies
+\begin{equation}\label{duality}
+ \sum_{\xi\in\Lambda^*}P(\xi) A_i(\xi)\overline{A_j(\xi)}
+ =\sum_{\zeta\in\Lambda^*+\kappa_{ij}}\ft P(\zeta)|A_{ij}(\zeta)|^2.
+\end{equation}
+Here $\ft P$ uses the same $2\pi$ convention as the density coefficients.
+\end{proposition}
+\begin{proof}
+The projection kernel in the plane is
+\[
+ \exp\{\pi z\bar w-\pi(|z|^2+|w|^2)/2\}.
+\]
+It reproduces our fields by the Gaussian monomial integrals. In the
+holomorphic representation projection sends $e^{c\bar z}g(z)$ to
+$g(z+c/\pi)$ for an entire $g$ of the growth used here. This follows
+by evaluating the reproducing integral at $z+c/\pi$. All integrals
+converge since the entire factors grow at most as
+$O(e^{\pi|z|^2/2+O(|z|)})$. For example, angular integration first
+extracts each Taylor coefficient, and the kernel expansion is dominated
+by a Gaussian times an exponential linear in $|w|$. The physical kernel
+has modulus $e^{-\pi|z-w|^2/2}$ and is covariant under simultaneous
+magnetic translations. Splitting its integral into cells thus gives an
+absolutely convergent phased sum. The resulting cell operator is
+self-adjoint by kernel symmetry and reindexing opposite translations.
+It reproduces the states with those phases. Applying it to
+$e^{-\pi i(\bar\xi z+\xi\bar z)}u_i$ with $c=-\pi i\xi$ gives
+$e^{-\pi|\xi|^2/2}T_{i\xi}u_i$. Pairing with $u_i$ proves the first claim.
+
+Each phase space has dimension $N$. Rotate a positive basis to
+$L>0,\lambda_2$ with $\operatorname{Im}\lambda_2=N/L$.
+Write $\chi(L)^{-1}=e^{2\pi i\theta}$. The function
+$g(z)=e^{-\pi z^2/2}f(z)$ has expansion
+$\sum_n c_n e^{2\pi i(n+\theta)z/L}$ by its real period condition.
+The other condition gives
+\[
+ g(z+\lambda_2)=d\,e^{-2\pi iNz/L}g(z),\qquad
+ c_{n+N}=d^{-1}e^{2\pi i(n+\theta)\lambda_2/L}c_n,\qquad
+ d=\chi(\lambda_2)^{-1}e^{\pi(|\lambda_2|^2-\lambda_2^2)/2}.
+\]
+The coefficients decay as Gaussians in both directions on each residue
+class. Thus $N$ arbitrary initial coefficients give all solutions.
+Also, integrating the distributional identity
+\begin{equation}\label{zeros}
+ \Delta_z\log|u|^2=4\pi\sum_{u(z_0)=0}m_{z_0}\delta_{z_0}-4\pi
+\end{equation}
+on the torus counts $N$ zeros with multiplicities $m_{z_0}$.
+
+We have $N\Lambda^*=J\Lambda$. The labels
+$\mathcal G=\Lambda^*/J\Lambda$ have the nondegenerate commutator
+$e^{2\pi i\xi\wedge\eta}$, since in a reciprocal basis the exponent
+is $2\pi i$ times a determinant divided by $N$.
+Conjugation by a suitable $U_\eta$ forces $\tr U_\xi=0$ at every
+nonzero label. Choosing representatives, $N^{-1/2}U_\xi$ therefore
+form a Hilbert--Schmidt orthonormal basis of the $N\times N$ matrices.
+In particular the projection onto $u_i$ is
+$P_i=N^{-1}\sum_{\xi\in\mathcal G} A_i(\xi)U_{-\xi}$.
+Conjugating this expansion by $U_\zeta$ and taking its expectation
+in $u_j$ yields
+\[
+ N|A_{ij}(\zeta)|^2=\sum_{\xi\in\mathcal G}
+ e^{2\pi i\xi\wedge\zeta} A_i(\xi)\overline{A_j(\xi)}.
+\]
+For $\xi\mapsto\xi+J\lambda$ the overlap product gains
+$\chi_j(\lambda)/\chi_i(\lambda)$ since $U_{J\lambda}=T_{-\lambda}$.
+The exponential gains its inverse since $J\lambda\wedge\zeta=-\lambda\cdot\zeta$. The modulus on the left is periodic modulo $J\Lambda$.
+Finite Fourier inversion thus gives, for every $\xi\in\Lambda^*$,
+\[
+ A_i(\xi)\overline{A_j(\xi)}=
+ N^{-1}\!\!\sum_{\zeta\in(\Lambda^*+\kappa_{ij})/J\Lambda}
+ e^{-2\pi i\xi\wedge\zeta}|A_{ij}(\zeta)|^2 .
+\]
+The factor $N^{-1}$ is $N/|\mathcal G|$. Multiply by $P$ and sum.
+Poisson summation on $\Lambda^*$ changes the inner sum to
+$N\sum_{\lambda\in\Lambda}\ft P(\lambda-J\zeta)$, since
+$\xi\wedge\zeta=-\xi\cdot J\zeta$. Rotation by $J$ and radiality
+combine the cosets into \eqref{duality}.
+\end{proof}
+
+For one state set $q=|A_u|^2$ and
+$E_w(u)=\sum_{\Lambda^*}wq$. Thus $0\le q\le1$,
+$q=1$ on $J\Lambda$, and $E_{a,b}=E_{w_{a,b}}$.
+For one flux quantum $q=1$ on the whole reciprocal lattice.
+Passing to a sublattice of periods simply extends the density
+coefficients by zero, by summing over translates of the original cell.
+A magnetic translation by $y$ multiplies the two period eigenvalues by
+$e^{2\pi i\lambda_j\wedge y}$, which can be prescribed independently.
+These facts give triangular states for every compatible cell and phase.
+
+\subsection{A constraint from relative angular momentum}
+For $j\ge0$ let $L_j(x)=\sum_{k=0}^j\binom jk(-x)^k/k!$ and set
+\[
+ B_j(u)=\sum_{\xi\in\Lambda^*}q(\xi)G_1(r)L_j(2\pi r^2).
+\]
+\begin{lemma}\label{lag}
+$B_j\ge0$ for all $j$, and $B_j=0$ for odd $j$. On a triangular
+state $B_{6m+4}=0$ for every integer $m\ge0$.
+\end{lemma}
+\begin{proof}
+Expand $f(z+h')f(z-h')=\sum_j f_j(z)(h')^j$.
+Average $e^{\pi|y|^2/2}\av{\rho(z+y/2)\rho(z-y/2)}_z$ over the
+direction of $y$. The coefficient of $|y|^{2j}$ is
+\begin{equation}\label{pairdensity}
+ 4^{-j}\av{e^{-2\pi|z|^2}|f_j(z)|^2}
+       =\frac{(\pi/2)^j}{j!}B_j.
+\end{equation}
+The left side follows from the product expansion. For the right side,
+the angular mean of a plane wave is
+$\sum_{k\ge0}(-\pi^2 r^2|y|^2)^k/(k!)^2$. Multiply by the exponential
+and use Proposition~\ref{pair}. Entirety on compact sets and the
+Gaussian Fourier bound give locally uniform convergence of these
+expansions. Odd coefficients of the product vanish.
+
+Translate a triangular zero to the origin and put $\tau=e^{i\pi/3}$.
+The ratio $f(\tau z)/f(z)$ is entire after removal of the common simple
+zeros. Its modulus is periodic and hence bounded. Its constant value is
+$\tau$ by the simple zero at zero. Comparing product coefficients gives
+$f_j(\tau z)=\tau^{2-j}f_j(z)$. Under a period $\lambda$ the entire
+factor $f(z+\lambda)$ gains the multiplier
+$\chi(\lambda)^{-1}e^{\pi\bar\lambda z+\pi|\lambda|^2/2}$.
+The two terms involving $h'$ cancel in the product. Consequently
+$e^{-\pi|z|^2}|f_j(z)|$ is periodic on the one-flux cell. If $f_j$
+is nonzero, the argument of \eqref{zeros} with twice the field counts
+exactly two zeros on this cell. For $j=6m+4$ all Taylor powers at zero
+are $4\bmod 6$. The zero there would have order at least four, a
+contradiction.
+\end{proof}
+We shall use $B_{10}$ and the identity from $B_1=0$,
+\begin{equation}\label{tidentity}
+ E_{tG_1}=vE_{G_1},\qquad t=\beta r^2.
+\end{equation}
+
+\section{The lower bound and rigidity}\label{single}
+\subsection{Reduction to rational functions}
+The positive triangular shell indices and a larger periodic set are
+\begin{align*}
+ \shells&=\{i^2+ij+j^2:i,j\in\Z\}\setminus\{0\},\\
+ I&=\{0,1,3,4,7,9,12,13,16,19,21,25,27,28,31\},\\
+ \nodes&=\{n\in\N:n\bmod 36\in I\}.
+\end{align*}
+Checking the 36 residue classes of each coordinate gives
+$\shells\subset\nodes$. Write $d_X(t)=\dist(t,X)$,
+$h=17/50$ and $\epsilon_0=8\cdot10^{-7}$. For $0<s<1$ put
+\[
+ D_s(t)=s+(1-s)t,\qquad U_s(t)=\frac{t}{D_s(t)},\qquad
+ W_s(t)=\frac{(t-1)^2}{D_s(t)}-p(s).
+\]
+\begin{certificate}[One component]\label{A}
+For $Y=U_s$ or $W_s$ there are a real radial Schwartz function $V$
+and $\ell\ge0$ (zero for $U_s$) such that
+\[
+ S=G_1\big(Y-\ell L_{10}(2\pi r^2)\big)+V-\ft V,\qquad
+ e^{\pi ht}S\ge\epsilon_0 d_\nodes(t)^2,\qquad S|_{t\in\nodes}=0.
+\]
+\end{certificate}
+The proof of both certificate lemmas is in \sref{cert}. For a triangular
+state \eqref{duality} and \lref{lag} give $S(0)=\tht(G_1Y)$. Thus, with
+$\delta_w=E_w-\tht(w)$,
+\begin{equation}\label{coregap}
+ \delta_{G_1Y}=\ell B_{10}+\sum_{\xi\ne0}S(\xi)q(\xi)
+ \ \ge\ \epsilon_0\sum_{\xi\ne0}e^{-\pi ht}d_\nodes(t)^2 q(\xi).
+\end{equation}
+Unspecified frequency sums are over $\Lambda^*$. The same bound holds
+for $G_1$ by taking $s\downarrow0$ in $U_s$. The origin cancels and
+$0\le U_s\le\max(1,t)$.
+
+The formula that treats all thicknesses at once is
+\begin{equation}\label{rational}
+ F_a(r)=\frac1\pi\int_0^\infty
+ \frac{r^2}{r^2+y}\frac{e^{-a^2y}}{\sqrt y}\dd y,\qquad
+ F_a(\sqrt K r)=\int_0^\infty U_s(t)\dd\lambda_K .
+\end{equation}
+For $r>0$, insert $\int_0^\infty e^{-(r^2+y)u}\dd u$ for
+$(r^2+y)^{-1}$. Integrating $y$ first gives
+$r^2\pi^{-1/2}\int_0^\infty e^{-r^2u}(a^2+u)^{-1/2}\dd u$.
+The substitution $r\sqrt{a^2+u}$ gives $r\erfcx(ar)$.
+Both sides vanish at zero. For the second formula use $y=Kz/\beta$.
+At $t=1$ we get $M_0^{(K)}=R_K\erfcx(x_K)$. For computation let
+$m_j=M_j^{(K)}$ and $x=x_K$. Then
+\begin{equation}\label{rec}
+ (j+1)m_{j+1}=(j+\tfrac12)m_j-xR_K/\sqrt\pi+x^2\sum_{i=0}^j m_i .
+\end{equation}
+Integrate the derivative of
+$z^{j+1/2}(1+z)^{-j-1}e^{-x^2z}$, using
+$zs^j=1+z-\sum_{i=0}^j s^i$. The boundary terms vanish also at $x=0$,
+where the derivative of the exponential drops out.
+
+Since $p(1)<1$, $C(s)=(1-s)(1-sp(s))+vs>0$.
+Subtracting $t/D_s$ from $1-s+st$ gives
+$s(1-s)(t-1)^2/D_s$. Hence
+\begin{equation}\label{Cidentity}
+ C(s)-U_s(t)=s(v-t)+s(1-s)W_s(t).
+\end{equation}
+Integrate against $b_1\dd\lambda_1$ and add $(b_1-b)F_a$.
+The term in $v-t$ has zero energy by \eqref{tidentity}. We obtain
+\begin{align}
+ \delta_{w_{a,b}}&\ge\epsilon_0\LL
+ \sum_{\xi\ne0} e^{-\pi ht}d_\nodes(t)^2q(\xi),\label{basic}\\
+ \LL&=b_1(M_1-M_2)+(b_1-b)M_0>0\qquad (b\le b_1).\notag
+\end{align}
+Here $s(1-s)W_s$ is bounded by a constant times $1+t^2$ since
+$D_s\ge s$. The Gaussian times this polynomial is summable on each
+lattice and $\lambda_1$ is finite. We integrate the energy inequalities
+\eqref{coregap} directly, so no measurable choice of $V$ is needed.
+
+\subsection{From integer shells to a triangular lattice}\label{rigid}
+We give a finite-dimensional proof of the rigidity statement in
+\cite[Theorem 5.1]{Cheng}. It will complete part (i) of \tref{main}.
+Assume that $q(\xi)>0$ implies $\beta|\xi|^2\in\Z$.
+
+\paragraph{A triangular period cell.}
+Since $q=1$ on $J\Lambda$, a positive basis $\lambda_1,\lambda_2$
+has $a_0=\beta|\lambda_1|^2\in\N$ and
+$d_0=2\beta\lambda_1\cdot\lambda_2\in\Z$ by polarization.
+With $\omega=e^{2\pi i/3}$ and $\OO=\Z[\omega]$,
+\[
+ \frac{\lambda_2}{\lambda_1}=\frac{d_0+i\sqrt3N}{2a_0},
+ \qquad 2N\omega=-(N+d_0)+2a_0\lambda_2/\lambda_1 .
+\]
+Thus $2N\lambda_1\OO\subset\Lambda$ is a period lattice of area
+$M=4a_0N^2$. Rotate it to $\sqrt M A$. The shell condition persists
+under the zero extension of Fourier coefficients. Its reciprocal lattice
+is a rotation of $(M\beta)^{-1/2}\OO$, so the Weyl labels of
+Proposition~\ref{pair} are $z\in\OO/M\OO$. The allowed labels satisfy
+\begin{equation}\label{norm}
+                         z\bar z=0\pmod M .
+\end{equation}
+
+\paragraph{Prime powers.}
+Split this label group by the Chinese remainder theorem.
+Different prime factors commute because the order of a commutator
+divides both group exponents. On a factor $p^e\Vert M$ the alternating
+form is nondegenerate and hence a unit times the coordinate determinant
+modulo $p^e$. Rescale one coordinate by a unit and rephase the two
+generators so that
+\[
+ ZX=e^{2\pi i/p^e}XZ,\qquad Z^{p^e}=X^{p^e}=1.
+\]
+Transporting an eigenspace of $Z$ cyclically by $X$ identifies the space
+with $\C^{p^e}\otimes\mathcal H'$. The first factor carries the shift and
+modulation, and the other prime factors act on $\mathcal H'$.
+Expand the rank-one projection onto the state in this local matrix
+basis, with operator coefficients on $\mathcal H'$. A forbidden local
+label has zero operator coefficient since all its completions in the
+full matrix basis are forbidden.
+
+If the allowed labels form an isotropic subgroup $H_p$ (all commutators
+there are trivial), the projection is block diagonal in its joint
+eigenspaces, with each block the identity on the local eigenspace
+tensored with an operator on $\mathcal H'$. Each local eigenspace has
+dimension $p^e/|H_p|$. To see this, divide each group operator by its
+eigenvalue on one common eigenvector. This gives an ordinary representation.
+The trace vanishes away from the identity, so character averaging gives
+the stated dimension. Rank one now requires $|H_p|=p^e$ and a product
+vector with a local common eigenvector. Its local squared overlaps are
+one on $H_p$ and zero elsewhere.
+
+For $p\equiv2\bmod3$, including $2$, the polynomial $X^2+X+1$
+has no root modulo $p$. The norm valuation of a lift equals twice the
+smaller coordinate valuation, by dividing out that common power of $p$.
+The allowed subgroup $p^{\lceil e/2\rceil}\OO/p^e\OO$ is isotropic,
+so $e$ must be even. For $p=3$, $\varpi=1-\omega$ satisfies
+$\varpi^2=-3\omega$, and $3\mid z\bar z$ exactly when $\varpi\mid z$.
+Successive division gives $H_3=\varpi^e\OO/3^e\OO$ of order $3^e$.
+The lift has index $3^e$, so coordinate determinants on it are divisible
+by $3^e$ and the subgroup is isotropic.
+
+\paragraph{Split primes.}
+For $p\equiv1\bmod3$ the two distinct roots of $X^2+X+1$ modulo $p$
+lift uniquely at each step, by solving the linear congruence for the
+next digit. Evaluation at the roots identifies the ring with two copies
+of $\Z/p^e\Z$ and the norm with $xy$. A unit change in the modulation
+coordinate preserves the condition $p^e\mid xy$.
+Write the state as a vector-valued function $f_*(t')$ on $\Z/p^e\Z$.
+For a fixed shift $x$, the block of its projection from $t'$ to $t'+x$
+is
+\[
+                  f_*(t'+x) f_*(t')^* .
+\]
+Expanding along this diagonal in shift-modulation matrices takes the
+finite Fourier transform in $t'$. Thus only frequencies $y$ with
+$p^e\mid xy$ can occur.
+
+For a unit $x$ this outer product is constant. If the constant is
+nonzero for some unit, the range and adjoint range show that all
+values lie in the same line and none vanish. The products of neighboring
+norms on the cycle generated by $x$ are constant. The cycle has odd
+length, so all norms agree. The phase ratio along the cycle is constant
+as well, hence the function is a character times a fixed vector.
+Otherwise no two nonzero entries differ by a unit. The support lies in
+one class $t_0+p\Z/p^e\Z$. Set $g_*(u)=f_*(t_0+pu)$. For shifts $px'$
+the old diagonal Fourier coefficients are, up to a nonzero scalar and
+a phase, the new ones at $y\bmod p^{e-1}$. The condition becomes
+$p^{e-1}\mid x'y$. Induction, starting with the one-element group,
+shows that the original function is a character on a coset of
+$p^j\Z/p^e\Z$ times a fixed vector, zero elsewhere. A character there
+extends to the cyclic group by lifting its frequency. Its local squared
+overlap is exactly
+\[
+                 \ind_{\{p^j\mid x,\ p^{e-j}\mid y\}},
+\]
+by translation of the support and summation of a character on it.
+
+\paragraph{Recovery of the zeros.}
+In every case the factor is a product vector with squared overlaps
+the indicator of an ideal of local index $p^e$. Removing it leaves the
+same constraints on the other factors, by taking the removed label
+zero. The full support lifts to an ideal of index $M$ in $\OO$.
+This ring is Euclidean since rounding the two coordinates in the basis
+$1,\omega$ gives squared error at most $3/4$. Thus the ideal is
+$\gamma\OO$ with $|\gamma|^2=M$. Undoing the scale, the frequency
+support is a rotated unit-area triangular lattice, with $q=1$ throughout.
+Equality in Cauchy--Schwarz makes the state a common eigenvector for
+its magnetic translations by $J\xi$. These periods contain $\Lambda$
+because the support contains $J\Lambda$. Each primitive cell has one
+simple zero by \eqref{zeros}.
+
+Conversely, if the zeros are such a simple triangular array, all periods
+preserve that array. Compare with a one-flux state translated to those
+zeros. The quotient of the two entire factors has periodic modulus on
+the common cell and no poles. It is a constant of modulus one by
+Liouville's theorem and normalization. This proves the equality statement.
+
+\section{Square comparison and collapse}\label{square}
+\subsection{The denominator and the uniform relative error}
+Define $\Delta_\theta(y)=\Delta G_y$ and $d=1/\beta$. For $y\ge1$,
+\begin{equation}\label{deriv}
+ \frac{-e^{\pi y}}{\pi}\Delta_\theta'(y)\ge
+ 4+8e^{-\pi y}-6d e^{-\pi(d-1)y}
+ -16d\sum_{n\ge3}n^2e^{-\pi(dn-1)y}.
+\end{equation}
+Keep the first two square shells. The triangle has no shell $n=2$,
+and at most $16n$ vectors of norm index $n$ since
+$|i|,|j|\le\sqrt{2n}$. The sum of the first three terms increases
+because $6d(d-1)>8e^{-\pi(2-d)}$. The tail decreases in magnitude.
+At $y=1$ the right side exceeds $0.0085$, using the geometric second
+moment verified by \texttt{verify\_lattices.py}. Hence $\Delta_\theta$
+decreases strictly to zero. In \eqref{rational} use
+\[
+ \frac{r^2}{r^2+y}=\int_0^\infty y e^{-yu}(1-e^{-ur^2})\dd u .
+\]
+This gives $\Delta(F_aG_1)$ as a positive mixture of
+$\Delta_\theta(1)-\Delta_\theta(1+u/\pi)>0$. Interchange on each
+lattice separately uses nonnegativity. This proves the sign and the
+crossing in \eqref{b2}.
+
+Let $H_\Delta(s)=\Delta(G_1U_s)/\Delta G_1$, omitting the cancelling
+origin also at $s=0$. Then $1/b_2=\int H_\Delta\dd\lambda_1$.
+Equation \eqref{Cidentity} gives $C-H_\Delta>0$ in $(0,1)$ by
+\eqref{coregap} applied to the square, whose shortest vectors have
+$t=\beta\notin\Z$. To bound the gap from above, set $s=\sin^2\theta$.
+Now $\dd\lambda_1=(2R_1/\pi)e^{-x_1^2\tan^2\theta}\dd\theta$.
+The interval test below proves
+\begin{equation}\label{prefix}
+ H_\Delta>0,\quad H_\Delta'<0,\qquad
+ \int_0^u (H_\Delta-0.9835C)(\sin^2\theta)\dd\theta>0
+ \quad(0<u\le\pi/2).
+\end{equation}
+Integration by parts against the decreasing exponential weight, or the
+full integral at $a=0$, gives $b_1/b_2>0.9835$.
+
+Here are the enclosure details. In the index layer
+$m=\max(|i|,|j|)$ each lattice has $8m$ sites with
+$3m^2/4\le r^2\le4m^2$. For the triangle, completing the square gives
+$i^2+ij+j^2\ge3m^2/4$. For Table~\ref{tab:single} the lattice sums
+stop at $m=12$. Since $F_a\le r$, the two tail bounds are
+$\sum_{m\ge13}8m e^{-3\pi m^2/4}$ and
+$\sum_{m\ge13}16m^2 e^{-3\pi m^2/4}$, bounded by geometric moments
+using $m^2\ge13^2+13(m-13)$.
+
+For \eqref{prefix}, \texttt{physical.py} uses $m\le5$ and
+$\partial_s U_s=t(t-1)/D_s^2$. Beyond this cutoff $1\le t\le3m^2$.
+Each of the denominator, numerator and differentiated numerator has
+absolute tail at most
+\[
+ 16\cdot27\sum_{m\ge6}m^7 e^{-3\pi m^2/4}<10^{-27}
+\]
+by the first term and ratio bound $(7/6)^7e^{-9\pi}$.
+On each of 16384 equal intervals in $[0,\pi/2]$, enclose $s$ over
+the entire interval and evaluate both ratios with these errors.
+This verifies the two pointwise signs. Take the lower endpoint of
+the enclosure for $H_\Delta-0.9835C$ on each interval.
+The average of these lower bounds over every nonempty initial segment
+exceeds $0.00011$. Their integrated step function is linear between
+successive endpoints, giving the claim for all partial intervals.
+This finishes part (ii) of \tref{main}.
+
+\subsection{The exact collapse threshold}\label{collapse}
+Integrating out $y$ in the preceding positive mixture gives
+\begin{equation}\label{diff}
+ F_aG_1=\int_0^\infty (G_1-G_{1+u/\pi})\dd\nu_a(u),\qquad
+ \dd\nu_a(u)=\frac{\dd u}{2\sqrt\pi(a^2+u)^{3/2}} .
+\end{equation}
+For $\sigma\ge1$ put $\zeta=(\sigma-1)/(\sigma+1)$. The generating
+function $\sum_{j\ge0}L_j(x)\zeta^j=(1-\zeta)^{-1}
+e^{-x\zeta/(1-\zeta)}$ and \lref{lag} yield
+\begin{equation}\label{expansion}
+ E_{G_\sigma}=(1-\zeta)\sum_{j\ge0}\zeta^j B_j
+             \ge \frac{2}{1+\sigma} E_{G_1}.
+\end{equation}
+To justify the series take Taylor coefficients on compact subdisks
+of $|\zeta|<1$. There $\operatorname{Re}((1+\zeta)/(1-\zeta))$
+has a positive lower bound, so the lattice sum converges normally.
+By \eqref{diff} and a planar Gaussian integral we obtain
+\begin{equation}\label{bci}
+ \bc^{-1}=\int_0^\infty\frac{u}{2\pi+u}\dd\nu_a(u),\qquad
+ E_{a,b}\ge(1-b/\bc) E_{G_1}\quad(b\ge0).
+\end{equation}
+The differences are integrable even for $a=0$ by their linear
+vanishing at $u=0$. For $b<0$ we have $E_{a,b}\ge E_{G_1}$.
+The inequality in \eqref{expansion} is strict for $\sigma>1$.
+At any zero of $f$ of order $m$, $f_2=ff''-(f')^2$ has a nonzero
+term of order $2m-2$. Thus $B_2>0$ and at the threshold every
+admissible state has strictly positive energy.
+
+For an elementary formula set $c=2\pi$,
+$I_a=\int_a^\infty(x^2+c-a^2)^{-1}\dd x$. Substituting
+$x=\sqrt{a^2+u}$ and splitting into partial fractions gives
+\begin{equation}\label{elementary}
+ \bc^{-1}=
+ \begin{cases}
+ (c I_a-a)/[\sqrt\pi(c-a^2)]&a^2\ne c,\\
+ 2/(3\sqrt\pi a)&a^2=c.
+ \end{cases}
+\end{equation}
+For $a^2<c$, $I_a=\arccos(a/\sqrt c)/\sqrt{c-a^2}$.
+For $a^2>c$ it is
+$\log((a+\sqrt{a^2-c})/\sqrt c)/\sqrt{a^2-c}$.
+In particular $\bc(0)=2\sqrt2$.
+
+\paragraph{Sharpness.}
+Let $L=\sqrt N\to\infty$, $\Lambda=L\Z^2$ and
+$\phi(z)=e^{-\pi|z|^2/2}$. Form the magnetic periodization
+\[
+ \psi=\sum_{\lambda\in\Lambda}\chi(\lambda)^{-1}T_\lambda\phi,
+ \qquad \chi(L(m+in))=(-1)^{Nmn}.
+\]
+Local uniform convergence after removal of the Gaussian follows by
+Gaussian decay in $\lambda$. The phase law and reindexing give the
+boundary conditions. The diagonal in $|\psi|^2$ is the periodization
+of $e^{-\pi|z|^2}$. The cross terms have total absolute integral over
+a cell at most
+\[
+ \sum_{0\ne\lambda\in\Lambda}\int_{\R^2}
+ |\phi(z)\phi(z-\lambda)|\dd z
+ =\sum_{0\ne\lambda\in\Lambda}e^{-\pi|\lambda|^2/4}.
+\]
+Here we fixed the difference of the two translations and tiled the plane.
+The diagonal has cell integral one. After normalization to mean one,
+the density satisfies $\ft\rho(\xi)=e^{-\pi|\xi|^2}+O(e^{-c_0N})$
+uniformly, for some $c_0>0$. In the difference of squared moduli
+use $|\ft\rho|\le e^{-\pi|\xi|^2/2}$ for the other factor. Since
+$F_a\le r$, the error remains summable at zero thickness. Hence
+\begin{align*}
+ E_{a,b}&=\sum_{\xi\in L^{-1}\Z^2}(1-bF_a(r))G_2(r)
+                   +O_{a,b}(Ne^{-c_0N})\\
+        &=\frac N2(1-b/\bc)+O_{a,b}(L^{-1}).
+\end{align*}
+
+For the last error, $\ft{F_aG_2}(\xi)=O((1+r)^{-3})$.
+Use \eqref{diff} with initial width 2. The $L^1$ norms of the
+differences are integrable against $\nu_a$. For $u\le1$ the difference
+of transformed Gaussians is $O(u(1+r^2)e^{-c_1 r^2})$ by differentiation
+in the width. For $u\ge1$ the slower term is bounded after integration by
+$C_1\int_1^\infty u^{-5/2}e^{-c_1r^2/u}\dd u=O((1+r)^{-3})$
+for suitable $c_1,C_1>0$. The periodization is continuous with absolutely
+summable Fourier coefficients. Poisson summation therefore has error
+$O(NL^{-3})$ from nonzero dual frequencies. This error tends to zero
+even when the leading term vanishes. The construction proves part (iii)
+of \tref{main}.
+
+A long one-flux rectangle gives a different scale. On the reciprocal
+lattice $\varepsilon\Z\times\varepsilon^{-1}\Z$, the rows off the
+horizontal axis are exponentially small by Gaussian decay. The Riemann
+sum on the axis gives
+\[
+ \lim_{\varepsilon\downarrow0}\varepsilon E_{a,b}
+ =\int_\R(1-bF_a(|x|))e^{-\pi x^2}\dd x
+ =1-\frac b{\pi+\sqrt\pi a}.
+\]
+Integrate $2x e^{(a^2-\pi)x^2}\erfc(ax)$ by parts on the positive
+axis and use continuity at $a=\sqrt\pi$. The reciprocal of this
+rectangular threshold is $\int(1-\sigma^{-1/2})\dd\nu_a$ with
+$\sigma=1+u/\pi$. Since $2/(1+\sigma)<\sigma^{-1/2}$ for $\sigma>1$,
+\eqref{bci} gives $\bc<\pi+\sqrt\pi a$.
+
+\section{Scattering lengths and comparison with experiment}\label{length}
+Use magnetic length $\ell_B=\sqrt{\hbar/(2m\Omega)}$, axial oscillator
+length $\ell_z=\sqrt{\hbar/(m\omega_z)}$ and flux area $2\pi\ell_B^2$.
+Here $m$ is the atomic mass, $\Omega$ the rotation rate and $\omega_z$
+the axial trap frequency. The mean-field description assumes large filling and interaction energy
+per particle small compared with the gaps $2\hbar\Omega$ and
+$\hbar\omega_z$. Take a frozen axial Gaussian and perpendicular dipoles.
+For scattering length $a_s$ and signed effective dipolar length
+$d=a_{\rm dd}$, the three-dimensional multiplier is
+\[
+ \frac{4\pi\hbar^2}{m}\left[a_s+d\left(
+ \frac{3k_z^2}{k_\parallel^2+k_z^2}-1\right)\right].
+\]
+Integrate against $e^{-k_z^2\ell_z^2/2}\dd k_z/(2\pi)$, using the
+squared transform of the axial density. With $q_z=\ell_z k_\parallel/\sqrt2$,
+\eqref{rational} gives
+$\int_\R e^{-y^2}q_z^2/(q_z^2+y^2)\dd y=\pi q_z\erfcx(q_z)$.
+The constant scale is
+$g_*=4\pi\hbar^2(a_s+2d)/(m\sqrt{2\pi}\ell_z)$.
+Dividing by it and substituting $k_\parallel=2\pi r/(\sqrt{2\pi}\ell_B)$
+gives exactly \eqref{energy} with
+\begin{equation}\label{physicalunits}
+ a=\sqrt\pi\,\ell_z/\ell_B,\qquad
+ b=3\sqrt\pi\,a\,\frac{a_{\rm dd}}{a_s+2a_{\rm dd}} .
+\end{equation}
+
+\begin{theorem}[Physical parameters]\label{physical}
+Assume $a_s+2d>0$. For $d\le0$ the triangular state is the unique
+minimizer up to symmetries at every thickness. For $d>0$ let
+$S_j=3\sqrt\pi a/b_j(a)-2$ for $j=1,2,\mathrm c$.
+The triangular state is uniquely optimal up to symmetries if
+$a_s/d\ge S_1$. The square has lower energy if $a_s/d<S_2$, with
+a tie at $S_2$. The energy is bounded below exactly for $a_s/d\ge S_{\rm c}$.
+
+For all allowed $d$ and all $a_s\ge0$ the triangular conclusion holds
+when $a\le a_1^+$, in particular for $\ell_z/\ell_B\le0.5995$.
+For $a>a_2^+$, $a_s=0$ and $d>0$ the square has lower energy.
+Here $a_j^+$ is the unique positive solution of
+$b_j(a)=(3\sqrt\pi/2)a$ for $j=1,2$, with
+\[
+\begin{array}{c@{\qquad}c}
+1.06261551<a_1^+<1.06261558&
+0.59951660<a_1^+/\sqrt\pi<0.59951664\\
+1.08444386<a_2^+<1.08444393&
+0.61183193<a_2^+/\sqrt\pi<0.61183197 .
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+The first claims follow from \tref{main} and the positive energy scale.
+For $a_s\ge0$ one has $b\le(3\sqrt\pi/2)a$. Put
+$C_1=C$, $C_2=H_\Delta$ and change variables to $y=x_1^2 z$ in
+the expressions for $b_j^{-1}$. For $a>0$,
+\begin{equation}\label{root}
+ \frac{\sqrt\pi a}{b_j(a)}
+ =\int_0^\infty(1-s)C_j(s)\frac{e^{-y}\dd y}{\sqrt{\pi y}},
+ \qquad s=\frac{y}{x_1^2+y}.
+\end{equation}
+Both $C_j$ decrease strictly by \eqref{prefix} and
+$C'\le v-1+p(1)<0$. They equal one at zero. The ratios thus increase
+strictly from zero to one by dominated convergence.
+Starting with $[0,2]$, \texttt{physical.py} checks the signs at each
+of 25 bisections using \eqref{rec} and the lattice tail estimates in
+\sref{square}. Rounding the enclosing endpoints outwards gives the
+stated intervals.
+\end{proof}
+
+With bounded second derivatives of $C_j$ on $[0,1]$ (Gaussian decay
+permits differentiation of the sums), expansion in \eqref{root} gives
+\[
+ b_j(a)=\sqrt\pi a\left[1+\frac{\beta(1-C_j'(0))}{2a^2}+O(a^{-4})\right].
+\]
+Here $s=y/x_1^2+O(y^2/x_1^4)$ and the measure has first moment $1/2$.
+In particular the relative gap is $O(a^{-2})$. At $d>0$, $a_s\ge d$
+ensures $b\le\sqrt\pi a<b_1(a)$ for all $a>0$.
+If $a_s<d$, eventually $b>\bc(a)$ since \eqref{elementary} gives
+$\bc(a)/(\sqrt\pi a)\to1$. These limits keep the axial profile fixed
+in oscillator units.
+
+\paragraph{Pseudopotential units.}
+The parameter in \cite[Eq.~(4)]{CRS} is $V_2/V_0$. In the thin-layer
+kernel $a=0$, up to a common scale the relative angular momentum
+matrix elements are
+\[
+ V_j=\int_0^\infty e^{-x}L_j(x)
+             (1-b\sqrt{x/(2\pi)})\dd x .
+\]
+In relative coordinate $y$ the normalized pair distribution in channel
+$j$ is proportional to $|y|^{2j}e^{-\pi|y|^2/2}$.
+Its Fourier transform is $e^{-2\pi r^2}L_j(2\pi r^2)$, by differentiating
+the Gaussian transform $j$ times in the width and normalizing at zero.
+This gives the integral with $x=2\pi r^2$.
+Using $L_2=1-2x+x^2/2$ gives $V_2/V_0=b/[8(2\sqrt2-b)]$.
+Our bounds at $a=0$ therefore correspond to about $0.1944$ and
+$0.2025$, bracketing the numerical transition near $0.20$ in \cite{CRS}.
+Keeping a fixed scattering-length ratio in \eqref{physicalunits}
+instead sends $b$ to zero as $a\to0$.
+
+\paragraph{A dysprosium length scale.}
+Klaus et al.\ \cite{Klaus} report $\omega_z/(2\pi)=140$ Hz,
+$\omega_\perp/(2\pi)=50.8$ Hz and a rotation rate
+$\Omega=0.74\,\omega_\perp$. These give
+$a=\sqrt{2\pi\Omega/\omega_z}\simeq1.299$.
+At $a=1.30$ our perpendicular model gives $S_1\simeq0.1940$
+and $S_2\simeq0.1748$. This comparison concerns the thickness.
+The experiment rotated a field tilted by $35^\circ$ and observed
+vortex stripes. Its anisotropic interaction lies outside the theorem.
+
+\section{Stability and local correlations}\label{local}
+Define the spectral weight and the density correlation by
+\begin{align*}
+ \wt(\xi)&=\frac{e^{-(\pi h+1)t}}{1+t}
+       \dist\big(|\xi|^2,\beta^{-1}\shells\big)^2,\\
+ C_u(y)&=\av{\rho(x)\rho(x+y)}_x .
+\end{align*}
+Let $C_\triangle$ denote the correlation for the array $A$.
+
+\begin{theorem}\label{stability}
+For $b\le b_1(a)$, with $\LL$ from \eqref{basic},
+\begin{equation}\label{true}
+ E_{a,b}(u)-\tht(w_{a,b})\ge
+ 5\cdot10^{-7}\LL\sum_{\xi\in\Lambda^*\setminus\{0\}}\wt(\xi)q(\xi).
+\end{equation}
+For $G_1$ and $F_aG_1$ alone one can take $\LL$ equal to $1$ and $M_0$, respectively. For fixed $a,b$ in this range,
+if the deficit tends to zero, the correlations are precompact for local
+uniform convergence. Every limit has the form
+$\int_{\mathrm{SO}(2)} C_\triangle(R^{-1}y)\dd\mathbb P(R)$
+for some probability law~$\mathbb P$ on the rotation group.
+\end{theorem}
+
+\subsection{Removing the extra nodes}\label{lift}
+We use the following consequence of \sref{inverse}. The normalized
+Fourier differences $e^{\pi ht}(V-\ft V)$ can interpolate arbitrary
+summable value and derivative data in the coordinates $J_n$ defined
+in \eqref{jet}. The coefficient norm is at most $424000$ times the
+input norm. The analogous bound for the plus sign is $1380000$.
+For either sign each unit column has second derivative bounded by
+$2\cdot40145$ after normalization.
+
+Add a normalized difference to $e^{\pi ht}S$ in \lref{A}, prescribing
+ordinary values $\eps e^{-n}\ind_{\nodes\setminus\shells}(n)$
+and zero derivatives at the nodes, with $\eps=10^{-3}$. Enumeration
+of $|i|,|j|\le10$ shows every node through 39 lies in $\shells$.
+Thus \eqref{jet} bounds the input by
+$28\eps e^{-40}/(1-e^{-1})$ in $\ell^1$.
+Even doubling it and using the larger inverse bound, the loss in half
+the second derivative is less than $3\cdot10^{-8}$. Taylor's theorem
+at a nearest node $n$ gives for the corrected function $\widetilde S$
+\[
+ e^{\pi ht}\widetilde S\ge
+ (\epsilon_0-3\cdot10^{-8})|t-n|^2+
+        \eps e^{-n}\ind_{\nodes\setminus\shells}(n).
+\]
+If $n\in\shells$, $d_{\shells}(t)\le |t-n|$.
+Otherwise $n\le t+3$ by the residue list and
+$d_{\shells}(t)^2\le9(1+t)$ since every positive square is a shell.
+Using $\beta^2=3/4$ and $\beta^2\eps e^{-3}/9>5\cdot10^{-7}$ gives
+$\widetilde S\ge5\cdot10^{-7}\wt$, including at zero.
+The correction still vanishes on the positive triangular shells and
+has zero energy by \eqref{duality}. The argument of \eqref{coregap}
+and \eqref{basic} proves \eqref{true} and the two individual bounds.
+
+\subsection{Control of the contact deficit}
+For $g(t)=e^{-\pi(1/\beta-h)t}$ interpolate the negatives of its jets
+by a normalized Fourier difference. The sum $L_g$ of $g$ and this
+difference then satisfies
+\[
+ |L_g(t)|\le M_g d_{\nodes}(t)^2,\qquad
+ M_g=\tfrac12\sup_{t\ge0}|g''(t)|
+        +40145\cdot424000\sum_{n\in\nodes}\norm{J_n g}_1<\infty .
+\]
+This follows from Taylor's theorem at a nearest node. Using the
+triangular sum to evaluate the origin and applying \eqref{basic} gives
+\begin{equation}\label{contact}
+ 0\le\av{\rho^2}-\tht(G_1)\le
+   \frac{M_g}{\epsilon_0\LL}\big(E_{a,b}-\tht(w_{a,b})\big).
+\end{equation}
+In particular on a compatible torus, by \cite[Theorem 2]{Yu}, the
+dipolar deficit bounds the squared cell-average $L^2$ distance to the
+set of normalized compatible triangular states with the given phases,
+times
+$10^{-201}\epsilon_0\LL(\sqrt\beta\,\lambda_1(\Lambda^*))^4/M_g$,
+where $\lambda_1$ is the shortest nonzero length.
+The same interpolation with $g=e^{\pi ht}\varphi(t)$ proves convergence
+of $\sum\varphi(t)q(\xi)$ to its triangular value for every smooth
+compactly supported $\varphi$.
+
+\subsection{Limits at a random origin}
+Translate each field magnetically by a uniform point of its cell.
+The density law is stationary. The expected squared $L^2$ norm of the
+field on a disk is the disk area. On any smaller disk the holomorphic
+factor and its first derivative are controlled by this local norm times
+a disk-dependent constant, by the mean-value and Cauchy estimates.
+Markov's inequality with summable exceptional probabilities on an
+exhaustion by disks gives tightness in the topology of local uniform
+convergence. After extraction, let $U$ denote a limit in law.
+It has the same entire-field form and stationary density $\rho_\infty$.
+By \eqref{contact}, the densities at zero are uniformly integrable,
+so $\E\rho_\infty(0)=1$ and $\E\rho_\infty(0)^2\le\tht(G_1)$
+by lower semicontinuity. Also
+$\int(1+|x|)^{-4}\rho_\infty(x)\dd x$ has finite expectation.
+Thus the density is tempered almost surely. The local mean-value
+estimate after recentering each unit disk by magnetic translation
+also gives $|U(x)|^2=O((1+|x|)^4)$ samplewise.
+
+We verify the distributional equation needed for the plane
+classification of Di Fratta and Slastikov \cite[Theorem 2.5]{DFS}.
+Set $M(\xi)=e^{2\pi i\beta|\xi|^2}-1$.
+For $\psi\in C_c^\infty(\R^2)$ the mean square of
+$(\mathcal F^{-1}(M\psi)*\rho)(0)$ at the random origin is
+\[
+ \sum_{\xi\in\Lambda^*}|M(\xi)\psi(\xi)|^2G_1(r)q(\xi).
+\]
+The origin contributes zero, and $|M|\le2\pi d_{\nodes}(t)$.
+Thus \eqref{basic} forces this expression to zero. To pass to the
+limit, cut off the Schwartz convolution kernel on large disks. The
+expected absolute error is at most its $L^1$ tail, uniformly for the
+sequence and limit by stationarity. Compactly supported kernels give
+continuous functionals in the local topology. The limiting convolution
+is therefore zero almost surely. A countable dense test family on each
+disk, with reflection of tests as necessary, gives
+$M\ft{\rho_\infty}=0$ in distributions almost surely.
+The cited classification applies directly. Either $U=0$ or $U$ is a
+complex multiple of a translated, rotated triangular field.
+
+Let $Z$ be the spatial mean of each limiting density, zero for the zero
+field. Disk averages of the density and its square converge samplewise
+to $Z$ and $\tht(G_1)Z^2$. Fatou's lemma and stationarity first give
+integrability of both limits. Uniform boundedness of the normalized
+triangular profile then dominates the averages by constants times $Z$
+and $Z^2$. Hence
+\[
+ \E Z=1,\qquad \tht(G_1)\E Z^2=\E\rho_\infty(0)^2\le\tht(G_1).
+\]
+It follows that $Z=1$ almost surely. The second moments of the densities
+now converge by \eqref{contact}, so their squares are uniformly
+integrable along the subsequence. The same holds for products at any
+two fixed points by stationarity and the arithmetic mean inequality.
+Thus $C_u(y)\to\E[\rho_\infty(0)\rho_\infty(y)]$. Averaging in space
+once more gives the claimed mixture over orientations. Finally,
+\eqref{tidentity} gives
+$\sum r^2G_1q=E_{G_1}/(2\pi)$. Cauchy--Schwarz in the Fourier series
+bounds the Lipschitz constant by $\sqrt{2\pi}E_{G_1}$.
+This upgrades convergence to local uniform convergence and proves
+\tref{stability}.
+
+\section{Multicomponent condensates}\label{multi}
+Take $K>1$ normalized components with common periods and possibly
+different phases. The ratio of intercomponent to intracomponent
+coupling is $\alpha$. With $w=w_{a,b}$, put
+\begin{equation}\label{multiE}
+ E_\alpha=\sum_{\xi\in\Lambda^*}w(\xi)
+ \left[(1-\alpha)\sum_{i=1}^K|A_i(\xi)|^2+
+       \alpha\left|\sum_{i=1}^K A_i(\xi)\right|^2\right],
+ \qquad \Theta_w(K)=\sum_{\gamma\in A^*} w(\sqrt K\gamma).
+\end{equation}
+For $K=k^2+kl+l^2$ with $k,l\in\Z$ let $\eta=k+l e^{i\pi/3}$. A unit-area
+triangular lattice $\Gamma$ is contained in the finer triangular
+lattice $\Gamma_{\rm f}=\bar\eta^{-1}\Gamma$ of area $1/K$.
+An \emph{interlaced triangular state} consists of the magnetic
+translates of a one-flux triangular state by all the cosets of
+$\Gamma_{\rm f}/\Gamma$, in any order and with arbitrary constant
+phases. The sum of the density coefficients is the original coefficient
+times $K\ind_{\Gamma_{\rm f}^*}$ by character orthogonality.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.97\linewidth]{figures/lattices.pdf}
+\caption{Interlaced triangular vortex arrays. Each symbol denotes the
+zeros of one component. Solid and dashed parallelograms enclose cells of
+area $1$ and $1/K$, respectively. Coordinates are in units of the square
+root of the flux area.}
+\label{interlace}
+\end{figure}
+
+\begin{theorem}[Repulsive coupling]\label{rep}
+Let $K=k^2+kl+l^2>1$, $0\le\alpha\le1$ and $a\ge0$. Throughout
+\begin{equation}\label{window}
+ b_-=-\frac{20}{M_0^{(K)}}\le b\le
+ b_+=\frac{1}{M_0^{(K)}+M_1^{(K)}/4}
+\end{equation}
+the minimum over all admissible tuples is
+\begin{equation}\label{interenergy}
+ (1-\alpha)K\Theta_w(1)+\alpha K^2\Theta_w(K).
+\end{equation}
+Every interlaced triangular state attains it. For $K=3,4,7$ and
+$0<\alpha<1$ these are all minimizers. For all the indicated $K$
+the exact spectral conditions are given below in \sref{equality}.
+At $\alpha=0$ one can take all $b\le b_1(a)$.
+For contact interaction and every $\alpha>1$ there is a tuple with
+strictly lower energy than \eqref{interenergy}.
+\end{theorem}
+
+For $a>0$ one has $b_+>\sqrt\pi a$ by the substitution of \eqref{root}
+with $x_K$ and $(1-s)(1+s/4)<1$. Also $F_a$ increases strictly by
+\eqref{rational}, so $M_0^{(K)}\ge M_0>1/b_1$. Thus every individual
+component is in the range of \tref{main}.
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}crrr@{}}
+\toprule
+$K$& $a=0$ & $a=1.30$ & $a=2$\\\midrule
+3&$[-10.7456,0.4775]$&$[-49.5304,2.4386]$&$[-73.2984,3.6368]$\\
+4&$[-9.3060,0.4136]$&$[-48.7419,2.4071]$&$[-72.7248,3.6145]$\\
+7&$[-7.0347,0.3126]$&$[-47.6651,2.3647]$&$[-71.9630,3.5852]$\\
+\bottomrule
+\end{tabular}
+\caption{Intervals in \eqref{window} rounded inwards, computed by \eqref{rec}.}
+\end{table}
+
+\subsection{The two Fourier measures}
+For the endpoint $\alpha=1$ define
+\[
+ \nu=\frac1{K^2}\sum_{\xi\in\Lambda^*}\left|\sum_i A_i(\xi)\right|^2\delta_\xi,
+ \qquad
+ \nu'=\frac1{K^2}\sum_{i,j}\sum_{\zeta\in\Lambda^*+\kappa_{ij}}
+             |A_{ij}(\zeta)|^2\delta_\zeta .
+\]
+Equation \eqref{duality} gives $\int P\dd\nu=\int\ft P\dd\nu'$ for
+radial Schwartz $P$. Push $\nu$ forward by $\xi\mapsto\xi/\sqrt K$
+to get $\mu$, and $K\nu'$ by $\zeta\mapsto\sqrt K\zeta$ to get $\mu'$.
+Since $\ft{P(\cdot/\sqrt K)}=K\ft P(\sqrt K\,\cdot)$, the same pairing
+holds. At zero we have exactly
+\begin{equation}\label{origin}
+ \mu(\{0\})=1,\qquad
+ \mu'(\{0\})=\frac1K\sum_{i,j:\,\chi_i=\chi_j}|\ip{u_j}{u_i}|^2\ge1 .
+\end{equation}
+Only equal phases give cosets containing zero. The diagonal gives one.
+
+\begin{certificate}[Two Fourier inequalities]\label{B}
+For $K=3,4,7$ or $K\ge9$, $0<s<1$, put
+\[
+ T_s^+=\tfrac14+(1-t)/D_s(t),\qquad T_s^-=\tfrac1{20}+U_s(t),
+ \qquad \sigma_K=\pi(K/\beta-h).
+\]
+For either $g=G_K T_s^\pm$ there is a real radial Schwartz function
+$f$ for which $S_1=g-f$, $S_2=\ft f$ vanish at $t\in\nodes$ and
+\[
+ e^{\pi ht}S_i\ge\frac{\epsilon_0}{\amp}d_{\nodes}(t)^2,\qquad
+ 0<\amp\le A_K:=4Q_1 e^{\sigma_K},
+\]
+where $Q_1$ is defined in \eqref{node}.
+\end{certificate}
+The positive norms below 9 are $1,3,4,7$, by enumeration using
+$i^2+ij+j^2\ge(i^2+j^2)/2$. The lemma thus covers all required $K$.
+After multiplication by $\amp$, apply \sref{lift} to both sides.
+In fact adding half the same Fourier difference to each side
+preserves the relation $S_2=\ft{g-S_1}$, since a radial Fourier
+difference transforms to its negative. Interpolate twice the desired
+data before halving. We retain exact zeros on $\shells$ and obtain
+$S_i\ge5\cdot10^{-7}\wt/A_K$ on both sides.
+
+By Poisson summation on $A^*$ and radiality,
+$\tht(g)=g(0)-f(0)+\ft f(0)$ since $A^*$ is a rotation of $A$.
+The pairing and \eqref{origin} now give the exact identity
+\begin{equation}\label{bilateral}
+ \int g\dd\mu-\tht(g)
+ =\int_{\xi\ne0}S_1\dd\mu+\int_{\xi\ne0}S_2\dd\mu'
+           +S_2(0)(\mu'(\{0\})-1).
+\end{equation}
+In \eqref{multiE}, $E_1/K^2=\int w(\sqrt K\,\cdot)\dd\mu$.
+Since $sT_s^+=1+s/4-U_s$, at the two endpoints we have
+\[
+ w_{a,b_+}(\sqrt K r)=b_+\int sG_K T_s^+\dd\lambda_K,\qquad
+ w_{a,b_-}(\sqrt K r)=|b_-|\int G_K T_s^-\dd\lambda_K .
+\]
+The integrands with the indicated factor $s$ on the positive side
+are bounded by a Gaussian times a linear polynomial in $t$.
+Integrate \eqref{bilateral} as an inequality and use affinity in $b$.
+This proves the lower bound at $\alpha=1$. At $\alpha=0$ apply
+\tref{main} separately, and interpolate in $\alpha$. The character
+sum preceding \tref{rep} gives attainment, since
+$\Gamma_{\rm f}^*$ is a rotation of $\sqrt K A^*$.
+
+More precisely let $P_K(b)$ be affine with $P_K(b_-)=20$,
+$P_K(b_+)=b_+ M_1^{(K)}$. Then $E_1-K^2\Theta_w(K)$ is bounded below by
+\begin{equation}\label{multierror}
+ \frac{5\cdot10^{-7}K^2P_K(b)}{A_K}
+ \left[\int_{\xi\ne0}\wt\dd\mu+\int_{\xi\ne0}\wt\dd\mu'
+      +\wt(0)(\mu'(\{0\})-1)\right].
+\end{equation}
+For general $\alpha$ take $\alpha$ times this bound plus $1-\alpha$
+times the sum of the individual bounds \eqref{true}.
+
+\subsection{Equality and geometry}\label{equality}
+At $\alpha=1$ equality is equivalent to the following conditions.
+\begin{enumerate}
+\item Distinct components with the same phases are orthogonal.
+\item If $\xi\ne0$ and $\sum_i A_i(\xi)\ne0$, then $\beta|\xi|^2/K\in\shells$.
+\item If $\zeta\ne0$ and $A_{ij}(\zeta)\ne0$, then $K\beta|\zeta|^2\in\shells$.
+\end{enumerate}
+Necessity follows from \eqref{multierror}. Sufficiency follows from the
+exact zeros of both corrected functions in \eqref{bilateral}.
+At $\alpha=0$ each component must be triangular. For $0<\alpha<1$
+both endpoint conditions are necessary and sufficient.
+
+Group the component lattices by orientation in the open interval.
+A shortest reciprocal vector determines its whole six-point orbit and
+thus its orientation. By (ii), in each group the translation phases
+must sum to zero at $\gamma_1,\gamma_2,\gamma_1+\gamma_2$ for a shortest
+basis at $120^\circ$. Here we divide out the nonzero reference
+coefficient of one triangular density in that group. One component
+cannot cancel. For two components phase ratios $-1$ at the first two
+vectors give $+1$ at the third. Every group therefore has at least three
+members.
+
+For $K=3$ there is one group. Three unit complex numbers with sum zero
+are an equilateral triple. Remove a common translation and reorder to
+get phases $1,\omega,\omega^2$ at $\gamma_1$. At $\gamma_2$ the order
+is $1,\omega^{\pm1},\omega^{\pm2}$, and cancellation at the sum
+forces the plus sign. The shifts form a coset of the subgroup annihilated
+by the frequencies $i+j\equiv0\bmod3$ in this basis. This frequency
+lattice is the ideal $(1-\omega)$ in the coordinates $1,\omega$.
+
+For $K=4$ there is also one group. A norm divisible by 4 requires
+both coordinates even, by reduction modulo 2. Thus the point measure
+of the four shifts on $\R^2/\Gamma$ has Fourier support in $2\Gamma^*$.
+Fourier uniqueness makes it invariant under $\tfrac12\Gamma/\Gamma$.
+Its total mass forces one full coset with multiplicity one.
+
+For $K=7$ two groups could only split as $3+4$. The norm-3 shell is
+also a single six-point orbit whose direction determines the orientation.
+The triple just analyzed has nonzero phase sum there since all norm-3
+vectors are divisible by $1-\omega$. This contradicts (ii) and forces
+one group. Modulo 7 the norm splits into two distinct linear factors.
+Thus the frequency support lies in the union of two index-seven
+sublattices. Projection onto each is averaging over its annihilator,
+a subgroup of order seven in $\tfrac17\Gamma/\Gamma$. Their product
+averages over this whole group. By inclusion-exclusion the shift
+measure equals the sum of the two averages minus the product average.
+On each orbit its $7\times7$ array of weights is therefore $a_i+b_j$
+in coordinates along those two subgroups. Subtract the separate minima
+and put their sum into a constant term. All three terms are nonnegative
+since the constant is the smallest weight. A positive constant gives
+49 occupied sites, and two nonconstant sequences give at least 13.
+There are only seven unit masses. Hence there is a single full row or
+column, all weights one. The two frequency sublattices are ideals,
+the kernels of evaluation at the two roots modulo 7. As in
+\sref{rigid}, these ideals are principal. Dualizing gives precisely
+the fine triangular lattices in the construction.
+
+\subsection{Sharpness at the upper contact endpoint}
+Take $b=0$ and $\Lambda=\eta\Gamma$. Then
+$\Gamma_{\rm f}=\Lambda/K$ is the symplectic dual of $\Lambda$, so
+all interlacing shifts preserve the same $\Lambda$ phases. Two different
+cosets have different $\Gamma$ phases since the symplectic dual of
+$\Gamma$ is $\Gamma$. The $K$ states are therefore orthogonal in one
+space. Replace two of them, $u,v$, by
+$(u+e^{i\theta}v)/\sqrt2$ and $(u-e^{i\theta}v)/\sqrt2$.
+They are still normalized and the total density is unchanged.
+Write $\Theta=\tht(G_1)$, $C_{uv}=\av{|u|^2|v|^2}$.
+Averaging the change of their summed fourth moments over $\theta$
+gives $2C_{uv}-\Theta$, since the real interference term has mean
+square $|u|^2|v|^2/2$. By Cauchy--Schwarz on the two centered densities,
+$C_{uv}\ge2-\Theta$. Hence the change is positive for some $\theta$,
+since $4-3\Theta>0$ by the lattice bound of \sref{square}. Its coefficient
+in \eqref{multiE} is $1-\alpha$. This proves strict improvement for
+$\alpha>1$ and exhibits additional minimizers at $\alpha=1$.
+
+\subsection{Attractive coupling}
+\begin{theorem}\label{att}
+For any integer $K>1$ and $-1/(K-1)<\alpha<0$ put
+\[
+ c_\alpha=1+(K-1)\alpha,\qquad
+ \kappa_\alpha=\min\{1,c_\alpha/((K-1)|\alpha|)\},\qquad
+ T=9+\tfrac13\log(1/\kappa_\alpha).
+\]
+Then
+\[
+ b\le\batt:=1/F_a(\sqrt{T/\beta})
+ \quad\Longrightarrow\quad E_\alpha\ge Kc_\alpha\Theta_w(1)
+\]
+with equality exactly for coincident triangular densities.
+Here $\batt>\sqrt\pi a$ and $\batt(0)=\sqrt{\beta/T}$.
+At $\alpha=-1/(K-1)$ the minimum is zero for $b\le\sqrt\pi a$,
+with equality exactly for identical densities, and the infimum is
+$-\infty$ for larger $b$. For $b=0$ and $\alpha<-1/(K-1)$
+the energy is unbounded below.
+\end{theorem}
+\begin{proof}
+Set $D_{ij}=|A_i-A_j|^2$. For $\alpha<0$ the identity
+\begin{equation}\label{negative}
+ E_\alpha=c_\alpha\sum_i E_w(u_i)+|\alpha|\sum_{i<j}\sum_\xi w(\xi)D_{ij}(\xi)
+\end{equation}
+holds frequency by frequency. For $a>0$ the first integral in
+\eqref{rational} gives $F_a(r)<1/(\sqrt\pi a)$ at every finite $r$
+with equality in the limit at infinity. Thus $w>0$ for
+$b\le\sqrt\pi a$, also at $a=0$. This proves the corresponding
+claims by \tref{main}. Equal densities give states differing only
+by constant phases by the entire quotient argument. If $c_\alpha<0$
+at contact, take every component equal to the same long rectangular
+state in \sref{collapse}.
+
+For strict attraction it remains by affinity to treat $b=\batt$.
+We construct a correction with nonnegative Fourier transform.
+Let
+\[
+ P_0(t)=\sum_{n\ge0}e^{-5\pi n/2}\frac{\sin\pi(t-n)}{\pi(t-n)},
+ \qquad \ft{h_*}(\xi)=e^{-2\pi t}\big(e^{-5\pi t/2}-P_0(t)\big)^2 .
+\]
+This radial Schwartz function vanishes at every nonnegative integer
+$t$. Using $\sin(\pi x)/(\pi x)=\tfrac12\int_{-1}^1e^{\pi i yx}\dd y$
+expresses $P_0$ by frequencies $|y|\le1$ with total variation at most
+$r_0=(1-e^{-5\pi/2})^{-1}$. By the derivative bound on the expression
+being squared, $\pi^2(5/2+r_0)^2<125$ gives
+\[
+ 0\le\ft{h_*}\le125 e^{-\pi ht}d_{\nodes}(t)^2.
+\]
+Expanding the square and applying the complex Gaussian transform
+\eqref{gauss}, frequencies of the cross term and last term are bounded
+by 1 and 2, respectively. It follows that
+\[
+ h_*\ge\frac{e^{-\lambda t}}{7\beta}
+ -\frac{2r_0 e^{-\mu t}}{4.5\beta}
+ -\frac{r_0^2 e^{-\gamma t}}{2\beta},\qquad
+ (\lambda,\mu,\gamma)=\frac\pi{\beta^2}
+ \left(\frac17,\frac{4.5}{4.5^2+1},\frac14\right).
+\]
+Here $\lambda<\mu<\gamma<\pi/\beta$ and $\pi/\beta-\lambda>3$.
+After division by $G_1$ for the negative terms on $[0,6]$, or by
+$e^{-\lambda t}$ for all terms on $[6,\infty)$, the worst bounds
+occur at 6. Evaluating there in \texttt{physical.py} gives
+\begin{equation}\label{hbounds}
+ h_*\ge-2\cdot10^7G_1\quad(t\le6),\qquad
+ h_*\ge0.03 e^{-\lambda t}\quad(t\ge6).
+\end{equation}
+
+Write $F_T=F_a(\sqrt{T/\beta})$, $\delta=M_1/F_T$ and
+$\tau_*=10^{-9}\delta\kappa_\alpha$. The identity
+\[
+ U_s(T)-U_s(t)=\frac{s(T-t)}{D_s(T)D_s(t)}
+\]
+shows $1-F_a(r)/F_T\ge\delta/18$ on $t\le6$, since
+$(T-6)/(6T)\ge1/18$. It is nonnegative up to $T$, and at least
+$-\delta(t-T)$ above $T$. On the latter interval
+$0.03\cdot10^{-9}\kappa_\alpha e^{(\pi/\beta-\lambda)t}>t-T$
+by $0.03\cdot10^{-9} e^{27}>1$ and $e^{3(t-T)}>t-T$.
+Thus \eqref{hbounds} gives $w+\tau_* h_*>0$ everywhere.
+
+Use \eqref{duality} on each term of $D_{ij}$. This gives
+\begin{align*}
+ \sum wD_{ij}
+ &=\sum(w+\tau_*h_*)D_{ij}
+ -\tau_*\sum\ft{h_*}(q_i+q_j)
+ +2\tau_*\!\!\sum_{\Lambda^*+\kappa_{ij}}\ft{h_*}|A_{ij}|^2 .
+\end{align*}
+Since $F_T\ge M_0$, \eqref{b1} yields
+$1-\batt/b_1\ge(1-v)\delta$.
+Decompose $w$ into $G_1$ and $w_{a,b_1}$ with coefficients
+$1-\batt/b_1$ and $\batt/b_1$. By \eqref{coregap} the contact part
+alone supplies a margin $\epsilon_0(1-v)\delta$ per component against
+the sum in \eqref{basic}. No term is lost at zero since $\ft{h_*}(0)=0$.
+The negative terms cost at most
+$125(K-1)|\alpha|\tau_*<c_\alpha\epsilon_0(1-v)\delta/2$
+in the same units. We retain half the contact coefficient and all the
+strictly positive difference weights. Equality forces each component
+to be triangular and all densities to agree.
+
+Finally let $c_\alpha=0$ and $b>\sqrt\pi a$. Take planar coherent
+states $\phi_\pm=T_{\pm R/2}\phi$ with real $R$.
+Their inner product is real, so $(\phi_+\pm i\phi_-)/\sqrt2$ both
+have unit norm. Their density difference, up to sign, is
+\[
+ 2e^{-\pi R^2/4}e^{-\pi|z|^2}\sin(\pi R\operatorname{Im}z).
+\]
+Its squared Fourier modulus equals $e^{-\pi R^2/2}$ times
+$(G_1(\xi-iR/2)-G_1(\xi+iR/2))^2$.
+The latter square has integral tending to one and mass tending to
+zero on each fixed disk. Outside a sufficiently large disk
+$1-bF_a$ is bounded above by a negative constant. The integral
+of the squared Fourier modulus against this multiplier is therefore
+negative for some fixed $R$.
+
+Periodize and normalize both superpositions as in \sref{collapse}.
+For fixed centers the absolute cross-cell integrals are still
+$O_R(e^{-c_0N})$ after decreasing $c_0$. The same Fourier bound
+controls the error in the squared density difference. After division
+by $N$, the lattice sum is a Riemann sum converging to the negative
+integral, by continuity and Gaussian decay. Assign one state to each
+of two nonempty groups. All within-group terms in \eqref{negative}
+vanish, and the sum over cross pairs tends to $-\infty$.
+\end{proof}
+
+\section{Computer-assisted Fourier inequalities}\label{cert}
+We prove Lemmas~\ref{A} and \ref{B}. In both cases the interpolation
+equations enforce double zeros at every positive node. We solve 74
+equations by interval matrix inversion and the remaining equations by
+a convergent operator inverse. For the finite approximation we prove a
+margin of $10^{-6}d_{\nodes}^2$ after Gaussian normalization. Bounds on
+second derivatives transfer it to the exact solution. The constructions
+of \cite{Atomic,Yu,Sun} motivate the interpolation and block elimination.
+All bounds needed here are given below.
+
+\subsection{Columns and normalized values and derivatives}
+Use $H=27/50$, $\kappa=\pi/36$, and the residue set $I$ of
+\sref{single}. Define
+\begin{align}
+ P(t)&=\prod_{j\in I}(2\sin\kappa(t-j))^2
+      =\sum_{k=-15}^{15}\mathfrak p_k e^{\pi i kt/18},\notag\\
+ Q_n&=P''(n)/2,\qquad \mathfrak d_n=P'''(n)/(6Q_n)
+          \quad(n\bmod36\in I).\label{node}
+\end{align}
+These last two constants depend only on the residue class.
+The finite products give $Q_n>1/7$ and $|\mathfrak d_n|<3$.
+Let $\core=\{1,3,4,7,9,12,13,16,19,21\}$.
+Use the following functions as columns, in the order double pole,
+simple pole within each pair. Singularities are removable.
+\begin{align*}
+ &e^{-\pi ht}P(t) &&\text{(background)},\\
+ &e^{-\pi Ht}P(t)\kappa^2\csc^2(\kappa(t-n)),\quad
+ e^{-\pi Ht}P(t)\kappa\cot(\kappa(t-n)) &&(n\in\core),\\
+ &e^{-\pi ht}\frac{P(t)}{(t-n)^2},\qquad
+ e^{-\pi ht}\frac{P(t)}{t-n} &&(n=0\text{ or }n\in\nodes\setminus\core).
+\end{align*}
+For \lref{B} include the periodic double-pole column of the second
+line at $n=0$. The background and the origin columns have free
+coefficients. The two columns at each positive node are unknowns.
+
+The periodic factors reduce to finite exponential sums by cancelling
+sines. For the nonperiodic pair with coefficients $(c_n,d_n)$, remove
+the Gaussian and write the result as the real part of an integral of
+$e^{\pi iyt}$ over $0<y<15/18$. The density is
+\begin{equation}\label{spectrum}
+ 2e^{-\pi iyn}\sum_{k>18y}\mathfrak p_k e^{\pi ikn/18}
+ \big[-\pi^2(k/18-y)c_n+i\pi d_n\big].
+\end{equation}
+To see this, subtract the value at $n$ from each exponential for the
+simple pole, and also its linear term for the double pole. The full
+subtractions vanish by $P(n)=P'(n)=0$. For frequency $u=k/18>0$
+the resulting quotients, after division by $e^{\pi iun}$, are
+$\int_0^u i\pi e^{\pi iy(t-n)}\dd y$ and
+$-\int_0^u\pi^2(u-y)e^{\pi iy(t-n)}\dd y$. Conjugate pairing gives
+\eqref{spectrum}. For order $j=1,2$ the total variation of the unit
+column is at most
+\[
+ \sum_{k=1}^{15}2|\mathfrak p_k|(\pi k/18)^j/j!<120 .
+\]
+Inserting $(\pi k/18)^2$ in this upper sum gives a bound $320$
+for the second moment in angular frequency. Thus $\ell^1$ combinations
+give Schwartz functions, with termwise Fourier transformation allowed
+by bounded frequency and Gaussian decay.
+
+We call multiplication by $e^{\pi ht}$ normalization. Transform the
+unnormalized columns first by
+\begin{equation}\label{gauss}
+ e^{-\pi zt}\ \longmapsto\ (\beta z)^{-1}e^{-\pi t/(\beta^2z)}
+ \qquad(\operatorname{Re}z>0),
+\end{equation}
+which follows by analytic continuation of the planar Gaussian integral.
+For $z=h-iy$ in \eqref{spectrum} the normalized transform has amplitude
+at most $3.4$, exponent coefficient of modulus at most 14 and real
+part at most $-0.69$. These follow by substituting $|y|\le15/18$.
+For a nonperiodic column the sum of the bounds on half the absolute
+second derivative of the normalized direct and transformed terms is
+\[
+                   (320+120\cdot3.4\cdot14^2)/2=40144 .
+\]
+For each periodic unknown column the analogous exponential sum
+is bounded by 40145 by direct evaluation at zero, since all real
+exponents are nonpositive.
+
+The jet of a normalized function $L$ at a positive node $n$ consists of
+its value and first derivative in the coordinates
+\begin{equation}\label{jet}
+ J_nL=\frac{e^{f_n n}}{Q_n}
+ \big(L(n),L'(n)+(f_n-\mathfrak d_n)L(n)\big),\qquad
+ f_n=\begin{cases}\pi(H-h)&n\in\core,\\0&n\notin\core.\end{cases}
+\end{equation}
+Since $P(t)=Q_n(t-n)^2(1+\mathfrak d_n(t-n)+O((t-n)^2))$, these
+coordinates make the direct columns at $n$ the standard basis there.
+The direct nonperiodic columns have zero jets at every other node.
+The periodic ones may contribute at later nodes in the same residue
+class. We include those contributions.
+
+\subsection{The inverse on summable jets}\label{inverse}
+For $\sigma=\pm1$ apply \eqref{jet} to the normalized
+$U+\sigma\ft U$, with $U$ a linear combination of unknown columns.
+Use the $\ell^1$ norm on both coefficients and jets. Let
+$\fin=\nodes\cap[1,86]$ (37 nodes, last 85) and
+$\tail=\nodes\setminus\fin$ (first 88). In these coordinates the matrix is
+\begin{equation}\label{system}
+             \begin{pmatrix}M&B\\ C_*&\mathrm{Id}+E\end{pmatrix}.
+\end{equation}
+The finite block $M$ includes all periodic and transformed
+contributions at the finite nodes. Arb inversion encloses its inverse.
+Denote bounds for $\norm{M^{-1}}_1,\norm B_1,\norm{C_*}_1,\norm E_1$
+by $m_0,b_0,c_0,e_0$ respectively. These are column-sum norms.
+
+For the transformed nonperiodic columns the decay and \eqref{jet}
+give the bounds
+\begin{align*}
+ e_0&=7\cdot120\cdot3.4\cdot18\frac{e^{-0.69\cdot88}}{1-e^{-0.69}},\\
+ b_0&=\sum_{n\in\fin}120\cdot3.4(15+|f_n-\mathfrak d_n|)
+        \frac{e^{(f_n-0.69)n}}{Q_n}.
+\end{align*}
+Here $18=1+14+3$ and bounding the tail by every integer only
+enlarges the sum. For a normalized finite exponential sum
+$\operatorname{Re}\sum_j c_j e^{a_jt}$ with $\operatorname{Re}a_j<0$,
+the tail jet bound is
+\begin{equation}\label{remote}
+ 7\sum_j |c_j|(|a_j|+4)
+   \frac{e^{88\operatorname{Re}a_j}}{1-e^{\operatorname{Re}a_j}} .
+\end{equation}
+Take $c_0$ to be the maximum of $e_0$ and \eqref{remote} for the
+periodic unknown columns with their signed transforms.
+
+Let $\eta_0=e_0+c_0m_0b_0$. The Schur complement
+$\mathrm{Id}+E-C_*M^{-1}B$ has inverse norm at most
+$(1-\eta_0)^{-1}$ by the Neumann series. For input $(y_F,y_T)$
+the tail right hand side is $y_T-C_*M^{-1}y_F$.
+Back-substitution therefore bounds the full inverse norm by
+\[
+      m_0+(1+m_0 b_0)(1+c_0m_0)/(1-\eta_0).
+\]
+The checked bounds are
+\[
+\begin{array}{c|ccc}
+ \sigma & m_0 & \eta_0 & \text{inverse norm}\\\hline
+ -1 & <20 & <1.49\cdot10^{-15} & <424000\\
+ +1 & <20 & <4.85\cdot10^{-15} & <1380000 .
+\end{array}
+\]
+These give the interpolation assertion used in \sref{lift}.
+
+For the sign proof first set all unknown tail coefficients to zero
+and solve the finite equations exactly. If the remaining tail jets
+have norm at most $R_T$, the exact corrections satisfy
+\begin{equation}\label{correction}
+ \norm{\Delta_T}_1\le R_T/(1-\eta_0),\qquad
+ \Delta_F=-M^{-1}B\Delta_T,\qquad
+ \norm{\Delta_F}_1\le m_0 b_0\norm{\Delta_T}_1 .
+\end{equation}
+The normalized correction has zero jets on $\fin$.
+Its half second derivative is bounded in absolute value by
+$40145(\norm{\Delta_F}_1+\norm{\Delta_T}_1)$.
+
+\subsection{Integral enclosures}\label{quad}
+Only \eqref{spectrum} requires numerical integration. On each of the
+30 intervals of length $l=1/36$, the active frequency list is
+constant. Use 56-point Gauss--Legendre quadrature on that interval.
+Continue its own integrand to the complex disk about the midpoint
+of radius $l$. For $z=h-iy$, $\operatorname{Re}z\in[h-l,h+l]$,
+$|\operatorname{Im}z|\le15/18+l$. With $u=\operatorname{Re}z$,
+\[
+ \frac{u}{\beta^2(u^2+(15/18+l)^2)}>h
+\]
+by checking the endpoints (the only interior critical point on the
+positive axis is a maximum). The normalized transformed exponential
+thus has nonpositive real exponent. The direct derivative multiplier
+is bounded by $a_d=\pi(15/18+l)<3$. For the transformed wave the
+amplitude and derivative multiplier are bounded by
+$a_0'=1/(\beta(h-l))<4$ and
+$a_f=\pi(1/(\beta^2(h-l))+h)<16$.
+
+For an analytic integrand bounded by $M'$ on this disk the Taylor
+tail after degree $2q-1$ on the real interval is at most
+$2M'4^{-q}$. The quadrature is exact through that degree, with
+positive weights summing to $l$. Hence the error is at most
+$4lM'4^{-q}$. Put $Y=15/18$, $n_*=t_*=85$ and
+\[
+ B_*=\sum_{k=1}^{15}2|\mathfrak p_k|[\pi+\pi^2(Y+l)] .
+\]
+Summing the bounds for derivative order $j$ gives the combined error
+\begin{equation}\label{quaderr}
+ 4Y B_*4^{-56} e^{\pi l n_*}
+        \big(a_0'a_f^j+ e^{\pi l t_*}a_d^j\big).
+\end{equation}
+The first exponential accounts for $e^{-\pi iyn}$ and the second
+for the direct wave. Omit the direct term for transform-only rows.
+For Taylor coefficients divide by $j!$. Arb also encloses the abscissas
+and weights. Thus all finite jets used in \eqref{system} and in the
+right hand sides enclose the analytic jets.
+
+\subsection{Eliminating the rational parameter}\label{eliminate}
+For \lref{A} use $\sigma=-1$. For \lref{B} write the two residuals,
+before division by $\amp$, as
+\begin{equation}\label{two}
+       \amp g+U+\ft V,\qquad -V-\ft U .
+\end{equation}
+Then $f=-(U+\ft V)/\amp$. With $X_\sigma=U+\sigma V$, the sum of
+the two sides is $\amp g+X_- -\ft X_-$ and the difference is
+$\amp g+X_+ +\ft X_+$. Set both lists of normalized jets to zero.
+Each side of \eqref{two} gets at most half the sum of the two
+correction bounds in \eqref{correction}, since the derivative bound
+already includes both direct and transformed waves.
+
+First take $K=1,3,4,7$. In $z=s/(1-s)$ the normalized target has form
+\begin{equation}\label{rattarget}
+ g_0(t)\left(C_0(s)+\frac{(1+z)R(t)}{t+z}\right),\qquad
+ g_0(t)=\amp e^{-\sigma_K t}.
+\end{equation}
+For \lref{A} subtract also $\ell g_0 L_{10}(2\pi t/\beta)$.
+The choices, with the keys used in the programs, are
+\[
+\begin{array}{ccllc}
+ \text{key}&\text{factor}&C_0&R(t)&\amp\\\hline
+ \texttt{+}&W_s&-p(s)&(t-1)^2&1\\
+ \texttt{-}&U_s&0&t&1\\
+ \texttt{upper}&T_s^+&1/4&1-t&Q_1 e^{\sigma_K}/(\sigma_K/4+1)\\
+ \texttt{lower}&T_s^-&1/20&t&Q_1 e^{\sigma_K}/(21\sigma_K/20)
+\end{array}
+\]
+Use the common denominator
+\begin{align}
+ \mathcal D(z)&=(1+z)^3\prod_{n\in\fin}(n+z)^2
+                    \prod_{m\in J_*}(m+100z)=\sum_{i=0}^d w_i z^i,
+ \qquad \omega_i(z)=\frac{w_i z^i}{\mathcal D(z)} .\label{denom}
+\end{align}
+The lists $J_*$ are $(162,163,399,1180,1190)$ for \texttt{+},
+$(350,736,800,3950)$ for \texttt{-}, and empty otherwise.
+All $w_i>0$, so the $\omega_i$ are nonnegative weights summing to one.
+The coefficients of $C_0$ in this basis come from
+$\mathcal D C_0$ divided coefficientwise by $w_i$.
+At a finite node $n$, compute the integer polynomials
+$P_n=\mathcal D(z)(1+z)/(n+z)$ and $P_n/(n+z)$.
+The value row of the rational part uses $R(n)P_n$ and its derivative
+row uses $R'(n)P_n-R(n)P_n/(n+z)$, again divided coefficientwise
+by $w_i$. Multiply by $g_0(n)$ and include the derivative of $g_0$.
+All polynomial divisions have zero remainder. Since $M$ is independent
+of $z$, the unknown finite columns are $-M^{-1}$ times the jets of the
+target plus the free terms, for all basis coefficients at once.
+
+For \lref{A}, \texttt{certificates/cone.json} supplies the background,
+the nonperiodic double and simple poles at zero, and for \texttt{+}
+the row $\ell$, in that order. The arrays have sizes $4\times83$ and
+$3\times82$. Entries are decimal strings enclosed as exact decimal
+inputs. The verifier checks $0\le\ell_i<1$, with $\ell_i=0$ for
+\texttt{-}. To reproduce the data, \texttt{generate.py} solves,
+for each basis column, a small linear system equating the finite
+normalized residual divided by $d_{\nodes}^2$ at the points
+$m/100$ for $m\in J_*$. The common quotient is one additional unknown.
+The extra factors in \eqref{denom} permit these evaluations. The verifier
+uses only the supplied free coefficients and recomputes the node
+equations. Exact equality at calibration points is unnecessary.
+
+For \lref{B} prescribe, in $X_\sigma$, background $0.006(1-\sigma)$
+and periodic double pole at zero $-0.44(1+\sigma)$, with other free
+entries zero. For \texttt{lower} multiply both by
+$1-20s/(21\sigma_K)$. These coefficients have the same exact expansion.
+
+\paragraph{A finite list of inequalities.}
+At each Taylor center choose a nearest positive node $n$. Subtract
+$10^{-6}(t-n)^2$ from each normalized finite residual. This demands
+at least the desired margin even if the nearest node changes inside
+the interval. The expression on either side takes the form
+\[
+       \sum_{i=0}^d \omega_i(z)p_i(t)+\frac{1+z}{t+z}r_0(t)
+\]
+where $p_i$ include all polynomial, Fourier and margin terms,
+$r_0=g_0 R$ on the target side and $r_0=0$ on the other side.
+Multiply by $(t+z)\mathcal D(z)$ and divide the coefficients by their
+positive weight sums. In increasing order the tests are
+\begin{equation}\label{test}
+ tp_0+r_0,\qquad
+ \frac{w_i t p_i+w_{i-1}p_{i-1}}{w_i+w_{i-1}}+r_0\ (1\le i\le d),
+ \qquad p_d+r_0 .
+\end{equation}
+Cancel a common factor $t$ in the first test when present.
+Nonnegativity of all coefficients suffices for every $z>0$.
+When centered at $n\in\fin$, the value and first derivative vanish
+identically in $z$ after multiplication, so each coefficient has
+a double zero at $n$. This exact algebraic fact permits deletion of
+the first two Taylor terms. The computed intervals for them must also
+contain zero.
+
+\subsection{One bound for all \texorpdfstring{$K\ge9$}{K at least 9}}\label{large}
+Set $D=\sigma_K>31$, $x=t-1$. The two normalized targets now take the
+common form
+\begin{equation}\label{profile}
+ H_*(x)=Q_1 u e^{-Dx}\left(1-\frac{c x}{1+(1-s)x}\right),\qquad
+ u=(D+c)^{-1}.
+\end{equation}
+For $T_s^+$ take $c=4$, $\amp=4Q_1 u e^D$.
+For $T_s^-$ take $c=-20s/21$, $\amp=(20/21)Q_1u e^D$.
+Both choices have $0<u<1/30$ and $\amp\le A_K$.
+Initially prescribe only the first value and derivative
+$(H_*(0),H_*'(0))=Q_1(u,-1)$ for the target. Set all higher target
+jets to zero. Use the constant free entries of \texttt{upper}.
+The resulting Fourier terms, finite and exact, are affine in $u$.
+It suffices to check $u=0,1/30$ for each of the following affine
+lower bounds in the first residual. The second residual consists
+only of Fourier terms.
+
+On $0\le t\le2$ the bounds are
+\begin{equation}\label{envelope}
+ H_*(x)\ge
+ \begin{cases}
+ 3Q_1& -1\le x\le-1/4,\\
+ Q_1(u-x+5x^2)&-1/4\le x\le0.08,\\
+ 0&0.08\le x\le1/4,\\
+ -10^{-6}&1/4\le x\le1.
+ \end{cases}
+\end{equation}
+For the first interval the parenthesis in \eqref{profile} is at least
+$1/21$ since $s|x|\le1-(1-s)|x|$. Now $e^{D/4}/[21(D+4)]>3$.
+For $x=-y$, $0\le y\le1/4$, the parenthesis is at least
+$1+cy-2y^2\ge5/8$ by expanding the denominator once and using
+$c\ge-1$. Multiply by $1+Dy+D^2y^2/2$.
+After the constant and linear terms $u+y$, the quadratic quotient
+in $H_*/Q_1$ is at least
+\[
+          (5D^2/16-3D/2-2)/(D+4)>5.
+\]
+For $0\le x\le0.08$ the parenthesis is at least $1-cx-x^2$.
+Use $e^{-v'}\ge(2-v')/(2+v')=1-v'+(v')^2/(2+v')$
+for $v'\ge0$ (differentiate the logarithm up to 2).
+Also $-cx e^{-Dx}\ge-cx-Dx^2$ by $1-e^{-Dx}\le Dx$
+and $c\ge-1$. The corresponding quotient is bounded below by
+\[
+             \big[D^2/(2+0.08D)-D-1\big]/(D+4)>5 .
+\]
+Both last inequalities follow by clearing positive denominators
+and expanding in $D-31$ with positive coefficients.
+The third interval has nonnegative parenthesis. On the fourth,
+only $c=4$ can give a negative part. Bound it by maximizing
+$4Q_1(x-1/4)e^{-Dx}/(D+4)$, which gives
+$4Q_1e^{-D/4-1}/[D(D+4)]<10^{-6}$ since $Q_1<1/3$.
+
+For $t\ge2$ first verify only the Fourier terms. They have double
+zeros at all nodes $n\ge3$ after the tail solve. To restore $H_*$,
+cancel its higher jets in both signs by \sref{inverse}, keeping the
+first jet of the correction zero. For $x\ge1$ the parenthesis and its
+first two derivatives are bounded in absolute value by $8x$.
+Thus $H_*$ and its first two derivatives have modulus at most
+$100Dx e^{-Dx}<2\cdot10^{-10}$. The jet norm is at most $42e^n$
+times the larger input component by \eqref{jet}.
+With $q_*=e^{-30}$ the sum of higher jet norms is at most
+\[
+ 42\cdot100\cdot31\,e\,q_*^2
+       \left(\frac2{1-q_*}+\frac{q_*}{(1-q_*)^2}\right),
+\]
+using $x=n-1\ge2$ and $De^{-Dx}\le31e^{-31x}$.
+Multiplying by $1380000\cdot40145$ gives less than $10^{-8}$.
+For $t\le2$ use the new correction's double zero at 1.
+For $t\ge2$ the correction plus the restored target in the first
+residual has double zeros at all $n\ge3$. Use the nearest such node
+(3 is allowed at $t=2$). In the second residual the change has zero
+jets at all nodes. Thus the extra cost in the quadratic margin is
+at most $10^{-8}+10^{-10}$ everywhere.
+
+\subsection{Interval proof on the compact part}\label{compact}
+The verifier covers $[0,69]$ with Taylor models. The order $m$
+means that the term of degree $m$ is an interval remainder.
+\[
+\begin{array}{c|c|c}
+ \text{centers}&\text{radius}&m\\\hline
+ 0,1/4,\ldots,7/4&1/8&36\\
+ 2,\ldots,7&1/2&48\\
+ 8,\ldots,24&1/2&36\\
+ 25,\ldots,69&1/2&28
+\end{array}
+\]
+Clip to the domain and set the left endpoint for center 2 to $15/8$.
+For \eqref{envelope} split further at its breakpoints and at $t=2$.
+At center $x_0$, the wave $c e^{a't}$ contributes coefficients
+$c e^{a'x_0}(a')^j/j!$ through degree $m-1$ and a remainder coefficient
+of modulus at most
+$|c||a'|^m e^{(\operatorname{Re}a')t_{\min}}/m!$
+where $t_{\min}$ is the left endpoint. For \eqref{spectrum} add
+\eqref{quaderr} divided by $j!$ to the coefficient radii. Use the
+exact spectrum bounds for the order-$m$ coefficients, respectively
+\[
+  120(15\pi/18)^m/m!,\qquad
+  120\cdot3.4\cdot14^m e^{-0.69t_{\min}}/m!.
+\]
+Multiply all polynomial factors without truncation, including the
+Laguerre term and the factors in \eqref{test}.
+
+At node centers remove the degree-zero and degree-one coefficients
+when the exact double zero applies. For the first side near 1 in
+\eqref{envelope}, this is done only on the piece using the quadratic
+bound, which has the correct first jet. For the remaining polynomial
+evaluate its interval enclosure on the full offset interval. Accept
+a strictly positive lower endpoint. Otherwise bisect and repeat.
+A negative midpoint or an unresolved interval narrower than $2^{-30}$
+causes failure. All intervals pass. This proves the compact bound
+$10^{-6}d_{\nodes}^2$ for the finite approximation, with the replacement
+just described for $K\ge9$.
+
+\subsection{The half-line beyond the cutoff}\label{far}
+For $t\ge69$ take the following terms from the finite approximation
+to the normalized residual. They contribute
+\begin{equation}\label{farpart}
+ P(t)\left[B_0+
+ \sum_{\substack{n\in\{0\}\cup(\nodes\setminus\core)\\n\le57}}
+ \left(\frac{c_n}{(t-n)^2}+\frac{d_n}{t-n}\right)\right].
+\end{equation}
+The coefficients here pertain to one side after recombination.
+The background $B_0$ is positive. A lower bound for the bracket
+is obtained by subtracting absolute terms with denominators $69-n$.
+If this does not exceed one eighth of the minimum background, use
+interval bisection in $x=1/t\in[0,1/69]$ with
+$(t-n)^{-1}=x/(1-nx)$ for each coefficient of the convex combination.
+The test requires a strict bound above that same one eighth and
+fails if unresolved at depth 27. For \sref{large} use the two affine
+endpoints instead of the weights in \eqref{denom}.
+
+On this half-line $P(t)\ge0.05\,d_{\nodes}(t)^2$.
+Between any node $n$ and either neighboring midpoint,
+$\log(P(t)/(t-n)^2)$ is concave. The singular factor uses
+$(\log|\sin y/y|)''=1/y^2-\csc^2 y\le0$ with its removable limit.
+The other factors use concavity of $\log|\sin y|$ between zeros.
+Checking the midpoint values and $Q_n$ over a single period suffices.
+
+At a nearest node to $t\ge69$ the expression \eqref{farpart} has
+a double zero, and so does the remainder of the exact interpolant.
+The segment to that node lies in $[66,\infty)$ since the distance is
+at most 3. Bound half the second derivative of the remaining finite
+terms there as follows.
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item Each damped periodic wave contributes at most
+$|c||a'|^2 e^{66\operatorname{Re}a'}/2$, including transformed
+background waves.
+\item For the direct nonperiodic poles left over use $320/2$ times
+their absolute coefficient sum. For all transformed nonperiodic poles
+use $120\cdot3.4\cdot14^2 e^{-0.69\cdot66}/2$ times their sum.
+\item For the targets in \sref{eliminate} use $e^{-66}/2$ as justified
+below. The affine construction first uses zero target here.
+\end{itemize}
+All the coefficient norms can be maximized over the separate basis
+columns by convexity. The full correction from \eqref{correction} is
+added to these derivative bounds before applying Taylor's theorem.
+In particular, the finite approximation need not interpolate beyond 85.
+
+For the target bound, the rational factor in \eqref{rattarget} and
+its first two derivatives are each bounded by $10t^2$ for $t\ge66$,
+using $D_s(t)\ge1$ and $(1-s)/D_s(t)\le1/t$.
+Here $\amp<10^{14}$, $2.55<\sigma_K<25$. Write
+$L_{10}(2\pi t/\beta)=\sum l_j t^j$. The Laguerre term occurs only
+at $K=1$ with $\ell<1$. Applying the product rule, the normalized
+target and its first two derivatives are bounded by $e^{-t}$ if
+\[
+ \left(10^{15}\cdot26^2 t^2+
+       14^2\sum_j|l_j|t^j\right)e^{(1-\sigma_1)t}<1 .
+\]
+For example the derivative factors of the damped monomials are bounded
+by $(\sigma_1+10/t)^k$ for $k\le2$. The displayed expression is checked
+at 66 and decreases termwise thereafter.
+This also bounds the target contribution to $R_T$ in
+\eqref{correction} by $35e^{-88}/(1-e^{-1})$ using \eqref{jet}.
+The direct background has zero jets. Use \eqref{remote} for its
+transform and for each periodic pair of direct and transformed waves,
+and $e_0$ for each nonperiodic transform. The finite nonperiodic
+direct terms have zero tail jets. Multiplying by the respective
+absolute coefficient sums and adding gives $R_T$.
+
+\subsection{Arithmetic and verification results}\label{checks}
+From the repository root run \texttt{bash verification/run\_all.sh}.\par
+The lattice program \texttt{verify\_lattices.py} uses 160-bit Arb
+balls for \eqref{deriv}, the square crossing and the contact sums.
+The other checks use 192-bit Arb and Acb balls with outward error
+bounds, and integer polynomials for exact division.
+The program \texttt{physical.py} verifies \eqref{prefix}, the lengths
+in \tref{physical}, the scalar inequalities for \eqref{hbounds} and
+the parameter tables. The module \texttt{radial.py} implements
+\eqref{node}--\eqref{quaderr}, the shell checks and the target rows.
+The program \texttt{verify\_cone.py} reads the certificate, solves the
+finite systems, bounds the corrections and verifies \eqref{test},
+\eqref{envelope} and the half-line bounds. It uses no generator.
+The run with Python 3.11.11 and python-flint 0.9.0 gives the following
+outward bounds, taking the weaker side when appropriate.
+\begin{center}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Target&Compact margin&Tail margin&Correction cost\\\midrule
+$W_s$&$10^{-6}$&$4.18\cdot10^{-4}$&$1.16\cdot10^{-9}$\\
+$U_s$&$10^{-6}$&$1.48\cdot10^{-4}$&$5.73\cdot10^{-10}$\\
+$K=3$&$10^{-6}$&$2.70\cdot10^{-4}$&$4.11\cdot10^{-10}$\\
+$K=4$&$10^{-6}$&$2.78\cdot10^{-4}$&$4.26\cdot10^{-10}$\\
+$K=7$&$10^{-6}$&$2.88\cdot10^{-4}$&$4.48\cdot10^{-10}$\\
+$K\ge9$&$10^{-6}$&$2.99\cdot10^{-4}$&$4.83\cdot10^{-10}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Margins are coefficients of $d_{\nodes}^2$ after normalization
+and amplification, before the cost of \eqref{correction}. For the
+compact part that cost follows by Taylor expansion from the nearest
+finite node. For the tail it enters the remainder estimate of
+\sref{far}. In the last row allow another $10^{-8}+10^{-10}$
+as in \sref{large}. In every case the margin left exceeds
+$\epsilon_0=8\cdot10^{-7}$. This proves Lemmas~\ref{A} and \ref{B}.
+
+\section{Open questions}
+Where does the triangular phase end between $b_1$ and $b_2$?
+A proof of optimality for the square and stripe phases would identify
+the competing states beyond that boundary. Tilted dipoles require a
+comparison that retains the directions of the Fourier modes.
+For several components it remains to find the largest dipolar windows
+for interlaced and coincident triangular arrays.
+
+\begin{thebibliography}{10}
+\small
+\bibitem{Cheng}
+Q.~Cheng, The Abrikosov ratio in the lowest Landau level:
+sharp values, rigidity, and stability, \arxiv{2612.12459v1} (2026).
+
+\bibitem{CRS}
+N.~R. Cooper, E.~H. Rezayi and S.~H. Simon,
+Vortex lattices in rotating atomic Bose gases with dipolar interactions,
+\emph{Phys. Rev. Lett.} \textbf{95} (2005), 200402.
+\doi{10.1103/PhysRevLett.95.200402}.
+
+\bibitem{DFS}
+G.~Di Fratta and V.~V. Slastikov,
+Vortex crystallization in rapidly rotating Bose--Einstein condensates
+I. Single-crystal selection and bulk vortex density,
+\arxiv{2612.25476v1} (2026).
+
+\bibitem{Klaus}
+L.~Klaus, T.~Bland, E.~Poli, C.~Politi, G.~Lamporesi, E.~Casotti,
+R.~N. Bisset, M.~J. Mark and F.~Ferlaino,
+Observation of vortices and vortex stripes in a dipolar condensate,
+\emph{Nat. Phys.} \textbf{18} (2022), 1453--1458.
+\doi{10.1038/s41567-022-01793-8}.
+
+\bibitem{LW}
+S.~Luo and J.~Wei, A complete proof of Mueller--Ho conjecture,
+\arxiv{2610.12203v1} (2026).
+
+\bibitem{MH}
+E.~J. Mueller and T.-L. Ho, Two-component Bose--Einstein condensates
+with a large number of vortices, \emph{Phys. Rev. Lett.} \textbf{88}
+(2002), 180403. \doi{10.1103/PhysRevLett.88.180403}.
+
+\bibitem{Universal}
+OpenAI, \href{https://github.com/openai/math/tree/main/preprints/Universal-optimality-of-the-triangular-lattice-September-23-2026}{Universal optimality of the triangular lattice},
+\texttt{openai/math}, preprint, September 23, 2026.
+
+\bibitem{Atomic}
+OpenAI, \href{https://github.com/openai/math/tree/main/preprints/An-atomic-certificate-for-triangular-lattice-universal-optimality-September-26-2026}{An atomic certificate for triangular-lattice universal optimality},
+\texttt{openai/math}, preprint, September 26, 2026.
+
+\bibitem{Sun}
+X.~Sun, The staggered square lattice is the ground state of two-component
+vortex crystals and of bilayer Wigner crystals, Zenodo (2026).
+\doi{10.5281/zenodo.25617803}.
+
+\bibitem{Yu}
+Y.~Yu, Uniform quantitative rigidity of the Abrikosov lattice on
+compatible magnetic tori, Zenodo (2026). \doi{10.5281/zenodo.25158704}.
+\end{thebibliography}
+\end{document}
