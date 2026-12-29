@@ -1,0 +1,38 @@
+name = "triangularVortexLattices"
+version = "0.1.0"
+defaultTargets = ["Main"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "TriangularVortexLattices"
+
+[[lean_lib]]
+name = "SQ"
+
+[[lean_lib]]
+name = "Vortex"
+
+[[lean_lib]]
+name = "ExactEnergy"
+
+[[lean_lib]]
+name = "ExactCertificates"
+
+[[lean_lib]]
+name = "ExactFourier"
+
+[[lean_lib]]
+name = "ExactIntegration"
+
+[[lean_lib]]
+name = "Main"
+
+[[lean_lib]]
+name = "Statement"

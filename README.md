@@ -1,10 +1,42 @@
 # Triangular vortex lattices in dipolar and multicomponent condensates
 
-Xulei Sun
+Xulei Sun, Yale University · [xulei.sun@yale.edu](mailto:xulei.sun@yale.edu)  
+Ruiyang Hu, Shanghai Jiao Tong University · [huruiyang@sjtu.edu.cn](mailto:huruiyang@sjtu.edu.cn)  
+Yiyang Lu, The Chinese University of Hong Kong  
+Kehan Wang, University of Science and Technology of China
 
-[Paper (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Reference output](verification/reference.txt)
+[Paper, version 2](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Lean proofs](lean/) · [Reference output](verification/reference.txt)
 
 The paper proves a triangular ground state for perpendicular dipoles in the lowest Landau level. The explicit bound holds at every Gaussian layer thickness and lies within 1.65% of the square crossing. It also gives the exact collapse threshold, a stability estimate, and ground states of equally populated mixtures. Periods, integer flux and boundary phases vary in the comparison.
+
+## Lean formalization
+
+The [statements](lean/Statement.lean) give the model, thresholds, and five
+theorems. [Main.lean](lean/Main.lean) proves them without additional hypotheses. The
+[correspondence with the paper](lean/COVERAGE.md) lists the Lean names,
+conventions, and supporting results, including the quantitative distance
+estimate for compatible tori.
+
+Use Lean 4.36.0, Mathlib v4.36.0, and Python 3.9 or later on Linux. Keep
+the `lean` and `verification` directories together. With the pinned
+dependencies already built, run from the repository root:
+
+```sh
+cd lean
+python3 build.py -j 4 --audit
+```
+
+The [audit](lean/audit-output.txt) covers 17,947 declarations, including
+14,154 theorems, in 614 local modules. Their combined axiom dependencies
+are `propext`, `Classical.choice` and `Quot.sound`.
+
+The checks used prebuilt Mathlib and batches of up to four Lean workers.
+For example, the batch for 23 Taylor panels (52–74) took 1 h 18 min 55 s
+and 4.85 compiler CPU hours. Compiling the statements and `Main` and auditing
+the project with the other 611 modules already built took 59.13 seconds. The distributed
+sources and data were compared byte for byte with the checked files.
+See [the Lean README](lean/README.md) for setup, timings and the audit
+procedure. The numerical checks below can be run separately.
 
 ## Check the inequalities
 
@@ -48,7 +80,9 @@ python3 -m pip install numpy==2.3.5 scipy==1.17.1 matplotlib==3.10.6
 python3 paper/figures/plot.py
 ```
 
-The plots are illustrative. All certified numerical bounds come from the verification scripts. With TeX Live 2024, build the paper and its internal bibliography from the repository root with
+The plots are illustrative. The verification scripts and the Lean proofs
+check the numerical bounds independently. With TeX Live 2024, build the
+paper and its internal bibliography from the repository root with
 
 ```sh
 cd paper
@@ -59,4 +93,4 @@ pdflatex -halt-on-error main.tex
 
 ## Licences
 
-Copyright 2026 Xulei Sun. The paper and its PDF figures are under [CC BY 4.0](LICENSE-paper.md). The plotting script and the remaining files are under [Apache 2.0](LICENSE).
+Copyright 2026 Xulei Sun, Ruiyang Hu, Yiyang Lu and Kehan Wang. The paper and its PDF figures are under [CC BY 4.0](LICENSE-paper.md). The plotting script and the remaining files are under [Apache 2.0](LICENSE).

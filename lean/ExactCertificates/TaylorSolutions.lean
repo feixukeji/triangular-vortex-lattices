@@ -1,0 +1,12 @@
+import ExactCertificates.TaylorSolutionMinus1
+import ExactCertificates.TaylorSolutionPlus1
+import ExactCertificates.TaylorSolutionUpper3
+import ExactCertificates.TaylorSolutionLower3
+import ExactCertificates.TaylorSolutionUpper4
+import ExactCertificates.TaylorSolutionLower4
+import ExactCertificates.TaylorSolutionUpper7
+import ExactCertificates.TaylorSolutionLower7
+import ExactCertificates.TaylorSolutionEdge0
+import ExactCertificates.TaylorSolutionEdge1
+
+/-! Checked solution factors for all ten profiles. -/

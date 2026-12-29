@@ -5,7 +5,7 @@
 \usepackage{array,booktabs,graphicx,microtype,enumitem}
 \usepackage[font=small,labelfont=bf]{caption}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Triangular vortex lattices minimize the energy of dipolar and multicomponent condensates},pdfauthor={Xulei Sun}}
+\hypersetup{pdftitle={Triangular vortex lattices minimize the energy of dipolar and multicomponent condensates},pdfauthor={Xulei Sun, Ruiyang Hu, Yiyang Lu, Kehan Wang}}
 \setlist[enumerate]{leftmargin=*,label=(\roman*),itemsep=2pt}
 \setlength{\emergencystretch}{1.6em}
 \setlength{\parindent}{1.35em}
@@ -55,8 +55,11 @@
 \newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
 \title{\vspace{-2em}\LARGE Triangular vortex lattices minimize the energy of\\
 dipolar and multicomponent condensates}
-\author{Xulei Sun\\[2pt]\small Yale University\qquad \small\texttt{xulei.sun@yale.edu}}
-\date{}
+\author{Xulei Sun\\[2pt]\small Yale University\\\small\texttt{xulei.sun@yale.edu}
+\and Ruiyang Hu\\[2pt]\small Shanghai Jiao Tong University\\\small\texttt{huruiyang@sjtu.edu.cn}
+\and Yiyang Lu\\[2pt]\small The Chinese University of Hong Kong
+\and Kehan Wang\\[2pt]\small University of Science and Technology of China}
+\date{Version 2, December 2026}
 \begin{document}
 \maketitle
 \vspace{-2em}
@@ -75,6 +78,7 @@ for every coupling ratio $0\le\alpha\le1$. Attraction favors coincident
 triangular lattices in a second explicit range. The proof combines a
 relative angular momentum constraint with computer-assisted Fourier
 inequalities for two families of rational functions.
+The five theorems are also proved in Lean~4 (\sref{lean}).
 \end{abstract}
 
 \section{The triangular phase}\label{intro}
@@ -1868,6 +1872,17 @@ finite node. For the tail it enters the remainder estimate of
 \sref{far}. In the last row allow another $10^{-8}+10^{-10}$
 as in \sref{large}. In every case the margin left exceeds
 $\epsilon_0=8\cdot10^{-7}$. This proves Lemmas~\ref{A} and \ref{B}.
+
+\subsection{Formal verification}\label{lean}
+Theorems~\ref{main}--\ref{att}, Proposition~\ref{pair}, and
+Lemmas~\ref{lag}, \ref{A} and \ref{B} are proved in Lean~4.36.0 with
+Mathlib. The statements are in
+\texttt{lean/Statement.lean} and the proofs are collected in
+\texttt{lean/Main.lean}. The formalization checks the Fourier inequalities
+using integer interval arithmetic and kernel reduction. It also proves
+the distance estimate used in Section~6.2 for arbitrary compatible
+cells, using interpolation at the first shell and two estimates for
+the Gram matrix of magnetic translates.
 
 \section{Open questions}
 Where does the triangular phase end between $b_1$ and $b_2$?
